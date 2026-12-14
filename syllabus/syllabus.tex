@@ -4,6 +4,8 @@
 \usepackage[hyphens]{url}
 \usepackage[hidelinks]{hyperref}
 \setlength{\topmargin}{-0.3in}
+\setlength{\parskip}{0.5em}
+\setlength{\parindent}{0pt}
 
 \title{AI Research Methods in Finance\\
 \smallskip
@@ -15,15 +17,33 @@
 \maketitle
 \vspace{-12mm}
 
-\noindent\textbf{Instructor}: Professor Fahad Saleh (\url{fahad.saleh@warrington.ufl.edu})
-
-\noindent\textbf{Teaching Assistant}: Cole Travers (\url{cole.travers@ufl.edu})
+\noindent\begin{tabular}{@{}ll}
+\textbf{Course Number} & FIN 4934 (Class 27364, Section AIF4) \\
+\textbf{Room} & HVNR 230 \\
+\textbf{Meetings} & Mondays and Wednesdays, Periods 5--6 (11:45 AM -- 1:40 PM) \\
+\textbf{Class Dates} & March 1 -- April 23, 2027 (no class March 15 and 17, spring break) \\[4pt]
+\textbf{Instructor} & Professor Fahad Saleh (\url{fahad.saleh@ufl.edu}) \\
+\textbf{Office} & Stuzin 317B \\
+\textbf{Telephone} & 352-846-4704 \\
+\textbf{Office Hours} & By appointment \\
+\textbf{Teaching Assistant} & Cole Travers (\url{cole.travers@warrington.ufl.edu}) \\
+\end{tabular}
 
 \section*{Course Description}
-This course trains students to conduct empirical finance research using artificial
-intelligence. Students will be taught how to employ finance theory and statistical
-methods to specify a well-defined research question. Students will be taught how
-to execute such a research inquiry using artificial intelligence tools.
+This course trains students to conduct empirical finance research using artificial intelligence.
+Students will be taught how to employ finance theory and statistical methods to specify a
+well-defined research question. Students will be taught how to execute such a research inquiry
+using artificial intelligence tools. The lectures and survey presentations span major areas of finance, so the course also gives students a broad overview of the field.
+
+\section*{Course Goals and Objectives}
+This course introduces students to empirical research in finance and to the use of artificial intelligence tools to conduct it. It develops students' ability to turn finance theory into a well-defined research question and to answer that question with data and statistical methods. A question is worth asking only if existing research leaves it open, and answering it requires carrying out a study, so the course develops both skills. Through presentations of survey papers, which summarize the research on major areas of finance, the course familiarizes students with what existing research has established. Through the research project, it develops students' ability to carry out and present an empirical study.
+
+\section*{Student Learning Outcomes}
+By the end of the course, students should be able to formulate a well-defined empirical research
+question in finance and explain the finance theory that motivates it. Students should be able to use
+artificial intelligence tools to collect data, estimate models, and test hypotheses. Students should
+also be able to summarize and explain a major area of finance research to an audience, and present
+and defend the results of their own empirical study.
 
 \section*{Course Materials}
 Course materials will be provided through GitHub with an accompanying AI Assistant
@@ -45,17 +65,59 @@ Start a new conversation to work with the AI Assistant.
 \end{enumerate}
 No GitHub account or fork is required to download the repository or its updates.
 
+\section*{Evaluation}
+\begin{tabular}{@{}lr}
+Survey presentation 1 & 30\% \\
+Survey presentation 2 & 30\% \\
+Research project & 40\% \\
+\end{tabular}
 
-\section*{Course Project}
-Students will complete a team research project in teams of no more than three.
-Each team will develop an empirical model that explains prediction-market
-returns. Detailed instructions---including the data scope, deliverables,
-deadlines, and evaluation criteria---will be announced separately.
+\textbf{Survey presentations.} Students work in groups, and each group presents two survey papers on
+major areas of finance research: one in the middle of the course and one near the end. For each
+survey, the group also replicates a result from a paper discussed in the survey, ideally one central
+to that paper and to the literature. Each group submits its slides and the code for its replication
+by the Sunday before its presentation: March 28 for the first set and April 11 for the second. Survey
+presentations are graded on the accuracy of the group's explanation of the literature and on its
+replication. Survey assignments will be announced in class.
 
-\section*{Class Schedule and Readings}
-Mod 4 meets Mondays and Wednesdays from March 1 to April 23. No class meets
-March 15 or 17 (spring break). Additional topics for the remaining meetings
-will be announced.
+\textbf{Research project.} Students work in groups of four to five. Each group develops an empirical
+model that explains prediction-market returns. Each group submits a paper and its code by Sunday,
+April 18, and presents its findings on April 19 or April 21. The grade is based on the extent to
+which the paper and the presentation pose a well-defined research question motivated by finance
+theory and answer it convincingly with data. Students may use AI for any part of their work. There
+is no final exam.
+
+\textbf{Grading Scale.} Final grades follow UF's standard grading scale.
+
+\begin{tabular}{@{}ll@{\qquad\qquad}ll}
+A & 94--100\% & C & 73--76\% \\
+A$-$ & 90--93\% & C$-$ & 70--72\% \\
+B$+$ & 87--89\% & D$+$ & 67--69\% \\
+B & 83--86\% & D & 63--66\% \\
+B$-$ & 80--82\% & D$-$ & 60--62\% \\
+C$+$ & 77--79\% & E & 59\% and below \\
+\end{tabular}
+
+\section*{Key Dates}
+\begin{tabular}{@{}ll}
+Survey 1 slides and replication code due & Sunday, March 28 \\
+Survey 1 presentations & March 29 and March 31 \\
+Survey 2 slides and replication code due & Sunday, April 11 \\
+Survey 2 presentations & April 12 and April 14 \\
+Research project paper and code due & Sunday, April 18 \\
+Research project presentations & April 19 and April 21 \\
+\end{tabular}
+
+\section*{Use of Artificial Intelligence}
+\textbf{Student use of AI}: AI permitted. Students may use AI tools for any part of their work.
+
+\textbf{Instructor use of AI}: AI tools are used to help prepare all course materials.
+
+\textbf{Instructor use of AI when grading}: AI-Assisted Grading. UF-approved AI tools are used to
+assist in grading.
+
+\section*{Class Schedule}
+The schedule may be revised before and during the term.
 
 \begin{description}[style=nextline,itemsep=5pt,topsep=4pt]
 \item[Monday, March 1: Background Material] Codex setup and ordinary least squares (OLS). No assigned readings.
@@ -63,20 +125,24 @@ will be announced.
 Merton, Robert C. (1973). ``An Intertemporal Capital Asset Pricing Model.'' \textit{Econometrica} 41(5): 867--887.
 \item[Monday, March 8: Contingent Claims Pricing] Black, Fischer, and Myron Scholes (1973). ``The Pricing of Options and Corporate Liabilities.'' \textit{Journal of Political Economy} 81(3): 637--654.\\
 Cox, John C., Stephen A. Ross, and Mark Rubinstein (1979). ``Option Pricing: A Simplified Approach.'' \textit{Journal of Financial Economics} 7(3): 229--263.
-\item[Wednesday, March 10: Volatility Dynamics] Engle, Robert F. (1982). ``Autoregressive Conditional Heteroscedasticity with Estimates of the Variance of United Kingdom Inflation.'' \textit{Econometrica} 50(4): 987--1007.\\
-Bollerslev, Tim (1986). ``Generalized Autoregressive Conditional Heteroskedasticity.'' \textit{Journal of Econometrics} 31(3): 307--327.
-\item[Monday, March 22: Economics of Volatility] French, Kenneth R., G. William Schwert, and Robert F. Stambaugh (1987). ``Expected Stock Returns and Volatility.'' \textit{Journal of Financial Economics} 19(1): 3--29.\\
+\item[Wednesday, March 10: Volatility] Engle, Robert F. (1982). ``Autoregressive Conditional Heteroscedasticity with Estimates of the Variance of United Kingdom Inflation.'' \textit{Econometrica} 50(4): 987--1007.\\
+Bollerslev, Tim (1986). ``Generalized Autoregressive Conditional Heteroskedasticity.'' \textit{Journal of Econometrics} 31(3): 307--327.\\
+French, Kenneth R., G. William Schwert, and Robert F. Stambaugh (1987). ``Expected Stock Returns and Volatility.'' \textit{Journal of Financial Economics} 19(1): 3--29.\\
 Andersen, Torben G. (1996). ``Return Volatility and Trading Volume: An Information Flow Interpretation of Stochastic Volatility.'' \textit{Journal of Finance} 51(1): 169--204.
-\item[Wednesday, March 24: The Relationship Between Firm Debt and Equity] Merton, Robert C. (1974). ``On the Pricing of Corporate Debt: The Risk Structure of Interest Rates.'' \textit{Journal of Finance} 29(2): 449--470.\\
-Engle, Robert F., and Emil N. Siriwardane (2018). ``Structural GARCH: The Volatility-Leverage Connection.'' \textit{Review of Financial Studies} 31(2): 449--475.
-\item[Monday, March 29: Credit Markets] Duffie, Darrell, and Kenneth J. Singleton (1999). ``Modeling Term Structures of Defaultable Bonds.'' \textit{Review of Financial Studies} 12(4): 687--720.\\
+\item[Monday, March 15 and Wednesday, March 17] No class (spring break).
+\item[Monday, March 22: The Relationship Between Firm Debt and Equity] Merton, Robert C. (1974). ``On the Pricing of Corporate Debt: The Risk Structure of Interest Rates.'' \textit{Journal of Finance} 29(2): 449--470.\\
+Engle, Robert F., and Emil N. Siriwardane (2018). ``Structural GARCH: The Volatility-Leverage Connection.'' \textit{Review of Financial Studies} 31(2): 449--492.
+\item[Wednesday, March 24: Credit Markets] Duffie, Darrell, and Kenneth J. Singleton (1999). ``Modeling Term Structures of Defaultable Bonds.'' \textit{Review of Financial Studies} 12(4): 687--720.\\
 Huang, Jing-Zhi, and Ming Huang (2012). ``How Much of the Corporate-Treasury Yield Spread Is Due to Credit Risk?'' \textit{Review of Asset Pricing Studies} 2(2): 153--202.
-\item[Wednesday, March 31: Monetary Policy and Banking] Bernanke, Ben S., and Alan S. Blinder (1988). ``Credit, Money, and Aggregate Demand.'' \textit{American Economic Review} 78(2): 118--133.\\
+\item[Monday, March 29 and Wednesday, March 31] Survey presentations.
+\item[Monday, April 5: Monetary Policy and Banking] Bernanke, Ben S., and Alan S. Blinder (1988). ``Credit, Money, and Aggregate Demand.'' \textit{American Economic Review} 78(2): 118--133.\\
 Kashyap, Anil K., and Jeremy C. Stein (2000). ``What Do a Million Observations on Banks Say about the Transmission of Monetary Policy?'' \textit{American Economic Review} 90(3): 407--428.\\
 Drechsler, Itamar, Alexi Savov, and Philipp Schnabl (2017). ``The Deposits Channel of Monetary Policy.'' \textit{Quarterly Journal of Economics} 132(4): 1819--1876.
-\item[Monday, April 5: Capital Structure] Lemmon, Michael L., Michael R. Roberts, and Jaime F. Zender (2008). ``Back to the Beginning: Persistence and the Cross-Section of Corporate Capital Structure.'' \textit{Journal of Finance} 63(4): 1575--1608.\\
+\item[Wednesday, April 7: Capital Structure] Lemmon, Michael L., Michael R. Roberts, and Jaime F. Zender (2008). ``Back to the Beginning: Persistence and the Cross-Section of Corporate Capital Structure.'' \textit{Journal of Finance} 63(4): 1575--1608.\\
 DeAngelo, Harry, and Richard Roll (2015). ``How Stable Are Corporate Capital Structures?'' \textit{Journal of Finance} 70(1): 373--418.\\
 Graham, John R., Mark T. Leary, and Michael R. Roberts (2015). ``A Century of Capital Structure: The Leveraging of Corporate America.'' \textit{Journal of Financial Economics} 118(3): 658--683.
+\item[Monday, April 12 and Wednesday, April 14] Survey presentations.
+\item[Monday, April 19 and Wednesday, April 21] Research project presentations.
 \end{description}
 
 \section*{Working with the AI Assistant}
