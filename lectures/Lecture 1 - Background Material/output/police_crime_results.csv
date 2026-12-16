@@ -1,0 +1,5 @@
+table,regression,crime,beta,N
+1,across cities,violent,0.943,1266
+2,within cities,violent,-0.048,1193
+1,across cities,murder,1.060,1273
+2,within cities,murder,-0.356,1200

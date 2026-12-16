@@ -1,0 +1,199 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\graphicspath{{output/}}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em}
+
+\begin{document}
+
+\begin{center}
+  {\large AI Research Methods in Finance}\\[0.25em]
+  {\large Professor Fahad Saleh}\\[0.25em]
+  \bigskip
+  {\Large\bfseries Lecture 1: Background Material}\\[0.35em]
+\end{center}
+
+\vspace{0.5em}
+
+Empirical research seeks to understand the \textit{causal} relationships between underlying variables, i.e., how a change in one variable causes a change in another. Causal relationships reveal the channels through which outcomes arise. The difficulty is that their strength is unknown: a researcher may expect one variable to affect another without knowing by how much. What the researcher has are data, produced by an underlying process that embodies these relationships. \textit{Estimation} uses the data to infer the unknown strength of the relationships.
+
+\section{Estimation}
+
+Every data set comes from somewhere: its numbers are produced by actions in the world, such as firms making decisions, investors trading, and prices moving. The way the world produces the data is called the \textit{data-generating process}. The strength of the relationships within it is captured by a few numbers, called its \textit{parameters}. The parameters are unknown, and inferring them is the researcher's goal. Let $\theta$ denote one such unknown number, and let $N$ denote the number of observations, that is, the number of data points.
+
+An \textit{estimator} is any rule that turns the data into a guess of $\theta$, that is, any function of the data. It is written $\hat{\theta}_N$, where the hat marks a guess of $\theta$ and the subscript $N$ records that the guess uses $N$ data points. The researcher is free to choose the function. The number it produces for a particular data set is an \textit{estimate}.
+
+The data themselves are random: the same data-generating process could have produced different numbers. A stock's return this month, for example, reflects news that could have turned out differently, just as a coin could have landed the other way. Because an estimator is computed from random data, it is random too, so a different data set from the same process yields a different estimate. The estimator is therefore a \textit{random variable}, a quantity whose value depends on chance.
+
+Because the researcher is free to choose any function of the data, nothing so far ties an estimator to $\theta$. For example, a rule that ignores the data and always guesses zero is still an estimator, though not a useful one. What makes an estimator useful is that it reveals the true value of $\theta$ as more data are collected. This property is called \textit{consistency}:
+
+{\Large
+\setlength{\fboxrule}{0.8pt}%
+\setlength{\fboxsep}{12pt}%
+\begin{equation}\label{eq:consistency}
+  \boxed{\;\Pr\Big( \lim_{N \to \infty} \hat{\theta}_N = \theta \Big) = 1\;}
+\end{equation}
+}
+
+Equation~\eqref{eq:consistency} says that as the number of data points $N$ grows, the estimate $\hat{\theta}_N$ is certain to move closer and closer to the true value $\theta$, and with enough data the gap between $\hat{\theta}_N$ and $\theta$ becomes smaller than any fixed positive amount, however small. Intuitively, each additional data point carries more information about $\theta$, and the random ups and downs of individual data points increasingly cancel out. An estimator that is not consistent offers no such assurance. It can remain wrong no matter how much data is collected, so collecting more data would not help the researcher. Consistency is therefore the minimum requirement for an estimator to be worth using.
+
+\subsection*{Example: Coin Flips}
+
+This example uses the simplest possible data-generating process to make the ideas of estimation concrete. Consider $N$ flips of a coin whose probability of heads, $p$, is unknown. Here $p$ plays the role of $\theta$. Record each flip as $X_n = 1$ if it lands heads and $X_n = 0$ otherwise, so that the data-generating process is
+\begin{equation}\label{eq:coin}
+  \Pr(X_n = 1) = p, \qquad \text{independently across flips.}
+\end{equation}
+A natural estimator is the share of heads:
+\begin{equation}\label{eq:phat}
+  \hat{p}_N = \frac{1}{N} \sum_{n=1}^{N} X_n .
+\end{equation}
+The estimator in Equation~\eqref{eq:phat} is consistent in the sense of Equation~\eqref{eq:consistency}. That is, the share of heads observed approaches the true probability of heads as the number of flips grows. Intuitively, each flip is a noisy signal of $p$, and averaging many signals eventually cancels the noise.
+
+To see this, take a coin with $p = 0.6$. Because Equation~\eqref{eq:coin} fully describes how the data arise, the probability of every possible value of $\hat{p}_N$ can be computed exactly. Figure~\ref{fig:sampling} plots these probabilities for $N = 10$, $100$, and $1{,}000$. With 10 flips, the estimate is spread across most of the range from 0 to 1 and often lands far from 0.6. With 100 flips, it is concentrated between approximately 0.45 and 0.75. With 1,000 flips, it is packed tightly around 0.6. As $N$ grows, the distribution of the estimator collapses onto the true value, which is what Equation~\eqref{eq:consistency} describes.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{coin_sampling.pdf}
+  \caption{Probability of each possible value of the estimate $\hat{p}_N$ of Equation~\eqref{eq:phat} for a coin with $p = 0.6$ (dashed line), computed exactly.}
+  \label{fig:sampling}
+\end{figure}
+
+Figure~\ref{fig:coin} shows the same collapse from the point of view of a single researcher, who sees one data set and watches the estimate as flips accumulate. It follows 20 simulated data sets. After a few flips the estimates differ widely. As $N$ grows, each settles on 0.6.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.75\textwidth]{coin_paths.pdf}
+  \caption{The estimate $\hat{p}_N$ of Equation~\eqref{eq:phat} after $N$ flips, for 20 simulated data sets from a coin with $p = 0.6$.}
+  \label{fig:coin}
+\end{figure}
+
+\section{Linear Regression}
+
+\subsection{Simple Linear Regression}\label{sec:simple}
+
+The most common data-generating process in empirical research is the \textit{linear regression model}. In its simplest form, it describes how an outcome $y_n$ depends on a single variable $x_n$:
+\begin{equation}\label{eq:model}
+  y_n = \alpha + \beta x_n + \varepsilon_n ,
+\end{equation}
+where $n$ indexes observations (e.g., firms), $\alpha$ is the intercept, and $\beta$ is the slope: the change in $y_n$ caused by a one-unit increase in $x_n$, holding everything else fixed. The \textit{error} $\varepsilon_n$ collects every other influence on $y_n$. The parameters $\alpha$ and $\beta$ are unknown, and $\beta$ is usually the object of interest because it measures the causal effect of $x_n$ on $y_n$.
+
+The standard estimator is \textit{ordinary least squares} (OLS). It chooses the line that fits the data most closely, that is, the intercept $a$ and slope $b$ that minimize the sum of squared vertical distances between the data and the line:
+\begin{equation}\label{eq:ssr}
+  \min_{a,\,b} \; \sum_{n=1}^{N} \left( y_n - a - b\,x_n \right)^2 .
+\end{equation}
+Solving Equation~\eqref{eq:ssr} gives the OLS estimator of $\beta$:
+\begin{equation}\label{eq:ols}
+  \hat{\beta}_N = \frac{\widehat{\mathrm{Cov}}(x_n, y_n)}{\widehat{\mathrm{Var}}(x_n)} ,
+\end{equation}
+the sample covariance of $x_n$ and $y_n$ divided by the sample variance of $x_n$. Equation~\eqref{eq:ols} measures how strongly $y_n$ moves with $x_n$, scaled by how much $x_n$ itself varies.
+
+Crucially, whether $\hat{\beta}_N$ is consistent depends on the data-generating process. To see why, consider what Equation~\eqref{eq:ols} becomes as $N$ grows. As with the share of heads in the coin example, the sample covariance and sample variance are averages over the data, so they approach their true values, $\mathrm{Cov}(x_n, y_n)$ and $\mathrm{Var}(x_n)$. The OLS estimator in Equation~\eqref{eq:ols} therefore approaches $\mathrm{Cov}(x_n, y_n)/\mathrm{Var}(x_n)$.
+
+To see what this ratio equals, substitute Equation~\eqref{eq:model} for $y_n$ in $\mathrm{Cov}(x_n, y_n)$ and take each term in turn. The intercept $\alpha$ is a constant that does not move with $x_n$, so it contributes nothing. The term $\beta x_n$ contributes $\beta\,\mathrm{Var}(x_n)$, because the covariance of $x_n$ with itself is its variance. The error contributes $\mathrm{Cov}(x_n, \varepsilon_n)$. Together,
+\begin{equation}\label{eq:covdecomp}
+  \mathrm{Cov}(x_n, y_n) = \beta\,\mathrm{Var}(x_n) + \mathrm{Cov}(x_n, \varepsilon_n) .
+\end{equation}
+Dividing Equation~\eqref{eq:covdecomp} by $\mathrm{Var}(x_n)$ gives the value that the OLS estimator approaches,\footnote{Here w.p.1 abbreviates ``with probability one'': the probability that the limit on the left equals the right-hand side is one, as in Equation~\eqref{eq:consistency}. The handouts use this shorthand from here on.}
+\begin{equation}\label{eq:plim}
+  \lim_{N \to \infty} \hat{\beta}_N = \beta + \frac{\mathrm{Cov}(x_n, \varepsilon_n)}{\mathrm{Var}(x_n)} \quad \text{w.p.1} .
+\end{equation}
+Comparing Equation~\eqref{eq:plim} with Equation~\eqref{eq:consistency} shows that OLS is consistent exactly when the error is uncorrelated with the explanatory variable:
+
+{\Large
+\setlength{\fboxrule}{0.8pt}%
+\setlength{\fboxsep}{12pt}%
+\begin{equation}\label{eq:orth}
+  \boxed{\;\mathrm{Cov}(x_n, \varepsilon_n) = 0\;}
+\end{equation}
+}
+
+Equation~\eqref{eq:orth} is the \textit{orthogonality condition}. It fails whenever an influence on $y_n$ that sits in the error also moves with $x_n$. The second term of Equation~\eqref{eq:plim} is then not zero, so $\hat{\beta}_N$ still converges, but to the wrong value. \textit{When the orthogonality condition fails, a large sample does not help the researcher. It makes it certain that the estimate is wrong.} With enough data, the noise in the estimate disappears just as it does for the coin, but what remains is $\beta$ plus the second term of Equation~\eqref{eq:plim}, not $\beta$.
+
+\subsection{Multiple Regression}\label{sec:multi}
+
+In practice, an outcome usually depends on several variables at once. The linear regression model generalizes to $K$ explanatory variables:
+\begin{equation}\label{eq:multi}
+  y_n = \alpha + \beta_1 x_{1,n} + \beta_2 x_{2,n} + \dots + \beta_K x_{K,n} + \varepsilon_n .
+\end{equation}
+Each $\beta_k$ is the change in $y_n$ caused by a one-unit increase in $x_{k,n}$, holding the other variables fixed. OLS again chooses the intercept and slopes that minimize the sum of squared distances between the data and the fitted values, as in Equation~\eqref{eq:ssr}. Generalizing Section~\ref{sec:simple}, OLS is consistent when each explanatory variable is uncorrelated with the error:
+\begin{equation}\label{eq:orth-multi}
+  \mathrm{Cov}(x_{k,n}, \varepsilon_n) = 0 \qquad \text{for every } k = 1, \dots, K .
+\end{equation}
+
+\section{Causal Inference: Why Regressions Can Mislead}
+
+A regression always produces an estimate, but the estimate measures a causal effect only if the orthogonality condition holds. Whether it holds is a question about the data-generating process, which the regression output cannot answer. The following example shows how a natural regression can point in the wrong direction. The example comes from outside finance because its mechanism is easy to see. Its purpose is to illustrate causal inference, not to teach its subject matter: the same problem arises in any empirical question, including those in finance.
+
+The example we consider comes from Levitt (1997), who asks whether a larger police force reduces crime using data on 59 large U.S.\ cities from 1971 to 1992.\footnote{The data are from the public replication archive of McCrary (2002).} A regression of crime on police across cities suggests that police \textit{cause} crime, because cities with more police have more crime. This conclusion is spurious. Cities with more crime hire more police, so the regression measures how cities respond to crime, not how police affect it. Comparing each city with itself over time removes much of this problem, and the estimated effect of police on crime becomes negative.
+
+Let $y_{n,t}$ measure the violent crimes per resident of city $n$ in year $t$ and $x_{n,t}$ its police officers per resident,\footnote{Both are measured in logs, a scaling choice that does not affect the argument. Police are counted on November 1, so $x_{n,t}$ uses the count from November 1 of year $t-1$, the force in place during the year in which crime is measured.} so that $\beta$ in Equation~\eqref{eq:model} is the effect of police on crime. The same regressions are also run for murder.
+
+\textbf{The spurious regression.} Table~\ref{tab:across} estimates Equation~\eqref{eq:model} by OLS across all city-years. For violent crime, $\hat{\beta} = 0.94$, so cities with more police have more violent crime. The estimate for murder is similar.
+
+\begin{table}[H]
+  \centering
+  \caption{Across cities: OLS estimates of the effect of police on crime.}
+  \label{tab:across}
+  \begin{tabular}{lcc}
+    \toprule
+    & Violent crime & Murder \\
+    \midrule
+    Estimate of $\beta$ & $0.94$ & $1.06$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\textbf{Why it is spurious.} The regression violates Equation~\eqref{eq:orth}. Its error contains everything else that drives a city's crime, and some cities have persistently higher crime than others for reasons unrelated to their police force. Cities with more crime for these reasons hire more police, so the error moves with police. Hence $\mathrm{Cov}(x_{n,t}, \varepsilon_{n,t}) > 0$, and by Equation~\eqref{eq:plim} the estimate in Table~\ref{tab:across} converges to a value above the true $\beta$.
+
+These persistent influences do change over time, but slowly. A useful simplification is therefore to treat them as constant within each city and to collect them in a single number per city, called its \textit{fixed effect}. The fixed effect is an abstraction that keeps the persistent differences across cities and ignores their slow drift. The error also contains influences shared by all cities, such as nationwide forces that push crime up or down over time. The simplest description of these is a common trend, in which crime in every city drifts at the same rate $\gamma$ per year. The error of city $n$ in year $t$ therefore splits into the common trend $\gamma t$, the fixed effect $\mu_n$, and the remaining year-to-year influences $u_{n,t}$:
+\begin{equation}\label{eq:errparts}
+  \varepsilon_{n,t} = \gamma t + \mu_n + u_{n,t} .
+\end{equation}
+The fixed effect is the part of the error that moves with police. A city with persistently high crime has a large $\mu_n$ and also employs many officers to respond to that crime. Across cities, police and the fixed effect therefore rise together, and the regression in Table~\ref{tab:across} credits police with crime that is really due to the fixed effect. Crucially, once the common trend and the fixed effect are separated out, the remaining error $u_{n,t}$ satisfies the orthogonality condition, that is, it is uncorrelated with the police force in every year:
+\begin{equation}\label{eq:orth-u}
+  \mathrm{Cov}(x_{n,s}, u_{n,t}) = 0 \qquad \text{for all years } s \text{ and } t .
+\end{equation}
+Substituting Equation~\eqref{eq:errparts} into Equation~\eqref{eq:model}, the structural relationship is
+\begin{equation}\label{eq:panel}
+  y_{n,t} = \alpha + \gamma t + \beta x_{n,t} + \mu_n + u_{n,t} .
+\end{equation}
+
+\textbf{A comparison within cities.} Equation~\eqref{eq:panel} accounts for the fixed effect, and its remaining error satisfies Equation~\eqref{eq:orth-u}. The difficulty is that $\mu_n$ is not observed, so it cannot simply be added to the regression as an explanatory variable. Because $\mu_n$ is the same for a city in every year, however, comparing each city with itself over time eliminates it.\footnote{An alternative includes a separate intercept for every city in a multiple regression, as in Section~\ref{sec:multi}, which estimates each $\mu_n$ alongside $\beta$. Both approaches rest on Equation~\eqref{eq:orth-u}.} Subtracting the previous year's version of Equation~\eqref{eq:panel} for the same city removes both $\mu_n$ and $\alpha$, and turns the common trend $\gamma t$ into the constant $\gamma$, because $\gamma t - \gamma (t-1) = \gamma$:
+\begin{equation}\label{eq:diff}
+  y_{n,t} - y_{n,t-1} = \gamma + \beta \left( x_{n,t} - x_{n,t-1} \right) + \left( u_{n,t} - u_{n,t-1} \right) .
+\end{equation}
+Equation~\eqref{eq:diff} is a linear regression of the change in a city's crime on the change in its police force, with intercept $\gamma$ and error $u_{n,t} - u_{n,t-1}$. By Equation~\eqref{eq:orth-u}, this error is uncorrelated with $x_{n,t} - x_{n,t-1}$, so Equation~\eqref{eq:diff} satisfies the orthogonality condition in Equation~\eqref{eq:orth}. By Equation~\eqref{eq:plim}, OLS applied to Equation~\eqref{eq:diff} is therefore consistent for $\beta$. The regression pools the changes of all cities, and its sample grows by adding cities, each observed over the same years. The limit in Equation~\eqref{eq:plim} is therefore taken as the number of cities $N$ grows. Table~\ref{tab:within} reports the estimates. Both estimates are now negative, so an increase in police is followed by a fall in crime.
+
+\begin{table}[H]
+  \centering
+  \caption{Within cities: OLS estimates of the effect of police on crime, using changes over time.}
+  \label{tab:within}
+  \begin{tabular}{lcc}
+    \toprule
+    & Violent crime & Murder \\
+    \midrule
+    Estimate of $\beta$ & $-0.05$ & $-0.36$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section*{References}
+{\small
+\begin{description}[leftmargin=1.2em,labelindent=0pt,itemsep=2pt,font=\normalfont]
+  \item Levitt, Steven D. (1997). ``Using Electoral Cycles in Police Hiring to Estimate the Effect of Police on Crime.'' \textit{American Economic Review} 87(3): 270--290.
+  \item McCrary, Justin (2002). ``Using Electoral Cycles in Police Hiring to Estimate the Effect of Police on Crime: Comment.'' \textit{American Economic Review} 92(4): 1236--1243.
+\end{description}
+}
+
+\end{document}

@@ -8,14 +8,18 @@ aims to encourage students to pursue research.
 This file provides course context and student setup guidance for the AI teaching
 assistant. Students interact with the TA through their chosen interface. The
 repository supplies the syllabus, released materials, and the TA's behavioral
-instructions in [AGENTS.md](AGENTS.md).
+instructions in [AGENTS.md](AGENTS.md), which Codex reads directly and Claude reads through
+[CLAUDE.md](CLAUDE.md).
 
 ## Syllabus and materials
 
 - [Syllabus (PDF)](syllabus/syllabus.pdf)
 - [Syllabus source (LaTeX)](syllabus/syllabus.tex)
+- [Lectures](lectures/README.md): each lecture's handout, together with the code, data, and output that
+  reproduce its empirical results. The Python packages the code uses are listed in
+  [requirements.txt](requirements.txt).
 
-Readings, instructional materials, and assignments will be added as they are released.
+Further materials and assignments will be added as they are released.
 
 ## Suggested setup: ChatGPT desktop app
 
