@@ -1,0 +1,13 @@
+industry,beta,alpha,t_alpha,avg_excess
+Utilities,0.529,0.161,1.302,0.476
+Consumer nondurables,0.766,0.176,1.924,0.631
+Telecommunications,0.778,-0.019,-0.163,0.443
+Health care,0.816,0.207,1.828,0.692
+Energy,0.859,0.136,0.784,0.647
+Chemicals,0.871,-0.015,-0.171,0.502
+Retail and wholesale,1.003,0.112,1.211,0.708
+Finance,1.064,0.003,0.031,0.636
+Manufacturing,1.116,0.000,0.007,0.664
+Other,1.139,-0.161,-2.137,0.516
+Business equipment,1.231,0.029,0.244,0.761
+Consumer durables,1.251,-0.050,-0.294,0.694

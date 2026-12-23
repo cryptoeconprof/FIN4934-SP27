@@ -5,6 +5,7 @@
 | Lecture | Handout | Code | Data |
 |---|---|---|---|
 | 1. Background Material (estimation, regression, and causal inference) | [PDF](<Lecture 1 - Background Material/Lecture 1.pdf>) | [code](<Lecture 1 - Background Material/code/README.md>) | [data](<Lecture 1 - Background Material/data/README.md>) |
+| 2. Risk and Return (the CAPM, estimating and testing alphas, and multi-factor models) | [PDF](<Lecture 2 - Risk and Return/Lecture 2.pdf>) | [code](<Lecture 2 - Risk and Return/code/README.md>) | [data](<Lecture 2 - Risk and Return/data/README.md>) |
 
 See the [syllabus](../syllabus/syllabus.pdf) for the class schedule.
 
@@ -17,7 +18,7 @@ Each lecture has one folder, `Lecture N - <Topic>/`, with the same layout:
 | `Lecture N.pdf`, `Lecture N.tex` | the handout and its source |
 | `code/` | one commented Python script per figure or table, named after it (e.g., `figure1_...py`, `tables1_2_...py`), plus `get_data.py` when the lecture uses downloaded data; `code/README.md` maps scripts to handout items |
 | `data/` | the raw data exactly as downloaded, one subfolder per source; `data/README.md` gives each source, its download date, and the variables used |
-| `output/` | figures and tables produced by the scripts; the handout includes its figures from here |
+| `output/` | figures and tables produced by the scripts; the handout includes them from here |
 
 Run the scripts from the lecture folder, for example `python code/figure1_coin_sampling.py`. Scripts read only
 `data/` and write only `output/`, so rerunning a script reproduces the corresponding handout item. The required

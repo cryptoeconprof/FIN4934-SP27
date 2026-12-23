@@ -1,0 +1,172 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\graphicspath{{output/}}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em}
+
+\begin{document}
+
+\begin{center}
+  {\large AI Research Methods in Finance}\\[0.25em]
+  {\large Professor Fahad Saleh}\\[0.25em]
+  \bigskip
+  {\Large\bfseries Lecture 2: Risk and Return}\\[0.35em]
+\end{center}
+
+\vspace{0.5em}
+
+A core insight of the finance literature is that differences in expected returns across assets are determined by differences in risk. To see why, suppose that two assets, A and B, had the same risk but that A offered a higher return than B. In that case, investors would sell B and use the proceeds to buy A. This trade would be incentive compatible because it would raise their return without adding to their risk. Crucially, selling B would lower B's price, which would raise B's return, and buying A would raise A's price, which would lower A's return. This reallocation would continue until A and B offered the same return. Expected returns therefore differ across assets only if their risks differ, and a riskier asset must offer a higher expected return, because otherwise investors would not hold it. This insight is formalized by the Capital Asset Pricing Model (CAPM) of Sharpe (1964), Lintner (1965), and Mossin (1966). This lecture builds on that insight, taking an empirical approach to estimating how expected returns depend on risk.
+
+\section{Risk and Expected Returns}\label{sec:framework}
+
+Empirical work in finance typically describes the relationship between risk and expected returns with a simple structure. Each source of risk that investors are paid to bear has a \textit{price}, the expected excess return on an asset that carries one unit of that risk and none of any other, and each asset carries some \textit{quantity} of each such risk. An asset's expected excess return is then the sum of prices times quantities:
+\begin{equation}\label{eq:factor}
+  \mathbb{E}\left[R_i - R_f\right] = \beta_{i,1}\lambda_1 + \beta_{i,2}\lambda_2 + \dots + \beta_{i,K}\lambda_K .
+\end{equation}
+Here $R_i$ is the return on asset $i$ over a period, the percentage change in the value of an investment in the asset, including any dividends, and $R_f$ is the risk-free rate, the return on a Treasury bill maturing at the end of the period. The difference $R_i - R_f$ is the asset's \textit{excess return}, what it earns beyond a risk-free investment, and $\mathbb{E}[R_i - R_f]$ is therefore its \textit{expected excess return}. There are $K$ priced risks, indexed by $k = 1, \dots, K$. The price of risk $k$ is $\lambda_k$, which is the same for every asset, and asset $i$'s quantity of risk $k$ is $\beta_{i,k}$, which measures how strongly the asset's return moves with that risk. The right-hand side of Equation~\eqref{eq:factor} is the asset's \textit{risk premium}, the compensation it earns for bearing risk. Equation~\eqref{eq:factor} thus makes precise the idea that expected returns differ across assets because of risk, since two assets can differ in expected return only if they carry different quantities of priced risk.
+
+We define an asset's \textit{alpha} as the difference between its expected excess return and its risk premium,
+\begin{equation}\label{eq:alpha-gen}
+  \alpha_i = \mathbb{E}\left[R_i - R_f\right] - \left( \beta_{i,1}\lambda_1 + \beta_{i,2}\lambda_2 + \dots + \beta_{i,K}\lambda_K \right) .
+\end{equation}
+By Equation~\eqref{eq:factor}, alpha must be zero:
+\begin{equation}\label{eq:alpha}
+  \alpha_i = 0 .
+\end{equation}
+A nonzero alpha would mean that an asset offers an expected return over and above both the risk-free rate and its risk premium. Such a return is exactly the kind of opportunity that the argument at the start of this lecture rules out. The literature refers to a market as \textit{efficient} if no asset offers such a return, that is, if every alpha is zero. Whether alphas are in fact zero is therefore a central question in empirical finance. The rest of this lecture takes up that question for the most prominent model of this form, the CAPM.
+
+\section{The Capital Asset Pricing Model}
+
+The CAPM provides a theory which finds that only one risk is priced, \textit{market risk}. More concretely, under the CAPM, Equation~\eqref{eq:factor} becomes
+\begin{equation}\label{eq:capm-lambda}
+  \mathbb{E}\left[R_i - R_f\right] = \beta_i \lambda ,
+\end{equation}
+where $\lambda$ is the price of market risk and the asset's \textit{beta} $\beta_i$ is its quantity of market risk, given by
+\begin{equation}\label{eq:beta}
+  \beta_i = \frac{\mathrm{Cov}(R_i - R_f,\, R_m - R_f)}{\mathrm{Var}(R_m - R_f)} ,
+\end{equation}
+with $R_m$ the return on the market, the portfolio of all stocks. As Section~\ref{sec:framework} noted for any quantity of risk, beta reflects how strongly the asset's return moves with the market's return. Hence, it measures market risk.
+
+With the quantity of market risk defined, it remains to identify its price, which follows from Equation~\eqref{eq:capm-lambda}. Recall that the price of a risk is the expected excess return on an asset that carries one unit of that risk and none of any other. The market itself is such an asset, because by Equation~\eqref{eq:beta} its beta equals one. Applying Equation~\eqref{eq:capm-lambda} to the market therefore gives
+\begin{equation}\label{eq:lambda}
+  \lambda = \mathbb{E}\left[R_m - R_f\right] ,
+\end{equation}
+so the price of market risk is the \textit{market risk premium}, the market's expected excess return. Substituting Equation~\eqref{eq:lambda} into Equation~\eqref{eq:capm-lambda} gives the CAPM:
+
+{\Large
+\setlength{\fboxrule}{0.8pt}%
+\setlength{\fboxsep}{12pt}%
+\begin{equation}\label{eq:sml}
+  \boxed{\;\mathbb{E}\left[R_i - R_f\right] = \beta_i \, \mathbb{E}\left[R_m - R_f\right]\;}
+\end{equation}
+}
+
+An asset with $\beta_i = 1$ carries the same quantity of market risk as the market, so by Equation~\eqref{eq:sml} it has the same risk premium as the market. An asset with $\beta_i = 2$ carries twice as much market risk and thus has twice the risk premium.
+
+Applying Equation~\eqref{eq:alpha-gen} to the CAPM, an asset's alpha is the difference between its expected excess return and its CAPM risk premium,
+\begin{equation}\label{eq:alpha-def}
+  \alpha_i = \mathbb{E}\left[R_i - R_f\right] - \beta_i \, \mathbb{E}\left[R_m - R_f\right] .
+\end{equation}
+
+\section{Estimating Alphas and Betas}
+
+Testing whether alphas are zero requires data, but Equation~\eqref{eq:sml} is a statement about expected returns. Crucially, expected returns are not observed. This is because an asset's expected return is its average return across all the outcomes that could possibly occur. However, in any given period, only one of these outcomes actually occurs. The return that an asset earns in a given period is its \textit{realized} return, and the data contain only realized returns, not the full set of possible returns. To relate realized returns to expected returns, note that a realized return can always be written as its expected value plus a \textit{surprise}, defined as the difference between the realized return and its expected value. Notably, the surprise has expected value zero, reflecting the fact that realized returns are, on average, equal to expected returns. For the excess returns of asset $i$ and of the market in period $n$, this identity reads
+\begin{align}
+  R_{i,n} - R_{f,n} &= \mathbb{E}\left[R_i - R_f\right] + u_{i,n} , \label{eq:surprise-i} \\
+  R_{m,n} - R_{f,n} &= \mathbb{E}\left[R_m - R_f\right] + u_{m,n} , \label{eq:surprise-m}
+\end{align}
+where $n = 1, \dots, N$ indexes periods, which are months in the data below.
+
+These identities, combined with the definition of alpha in Equation~\eqref{eq:alpha-def}, express the CAPM in terms of realized returns. Substituting Equation~\eqref{eq:alpha-def} into Equation~\eqref{eq:surprise-i} gives $R_{i,n} - R_{f,n} = \alpha_i + \beta_i\,\mathbb{E}[R_m - R_f] + u_{i,n}$. Replacing $\mathbb{E}[R_m - R_f]$ with $R_{m,n} - R_{f,n} - u_{m,n}$, by Equation~\eqref{eq:surprise-m}, then gives
+\begin{equation}\label{eq:capm-reg}
+  R_{i,n} - R_{f,n} = \alpha_i + \beta_i \left( R_{m,n} - R_{f,n} \right) + \varepsilon_{i,n} , \qquad \varepsilon_{i,n} = u_{i,n} - \beta_i u_{m,n} .
+\end{equation}
+The error $\varepsilon_{i,n}$ is not the asset's surprise $u_{i,n}$. It is what remains of the asset's surprise after removing the part that moves with the market's surprise. Because both surprises have expected value zero, $\varepsilon_{i,n}$ has expected value zero as well.
+
+Equation~\eqref{eq:capm-reg} is a linear regression of the asset's excess return on the market's excess return, so its intercept $\alpha_i$ and slope $\beta_i$ can be estimated by OLS. The resulting estimates are written $\hat{\alpha}_i$ and $\hat{\beta}_i$. The CAPM can therefore be examined by estimating Equation~\eqref{eq:capm-reg} and asking whether $\hat{\alpha}_i$ is consistent with Equation~\eqref{eq:alpha}.
+
+Turning to the data, Table~\ref{tab:industries} reports estimates of Equation~\eqref{eq:capm-reg} for 12 industry portfolios, each holding all U.S.\ stocks in one industry, using Kenneth French's public data library, monthly from July 1963 to December 2025.\footnote{Each industry portfolio weights its stocks by their market value. Returns are in percent per month.} The betas range from 0.53 for utilities to 1.25 for consumer durables. Industries whose sales depend on the state of the economy, such as consumer durables and business equipment, move more than one-for-one with the market, and industries with steady demand, such as utilities, move less.
+
+\begin{table}[H]
+  \centering
+  \caption{OLS estimates of Equation~\eqref{eq:capm-reg} for 12 industry portfolios, July 1963 to December 2025.}
+  \label{tab:industries}
+  \input{output/table1_industry_capm.tex}
+\end{table}
+
+Turning from the betas to the alphas, none of the estimated alphas in Table~\ref{tab:industries} is exactly zero, but that alone does not reject the CAPM. Each $\hat{\alpha}_i$ is an estimate computed from a finite sample of random returns, not the true $\alpha_i$. Even if every true $\alpha_i$ were zero, the estimates would differ from zero by chance, just as the share of heads in Lecture 1 differs from $p$ in any finite number of flips. Judging the CAPM therefore requires a way to tell whether an estimate is too far from zero to be explained by chance.
+
+\section{Standard Errors and $t$-Statistics}\label{sec:tstats}
+
+An estimate computed from a finite sample differs from the true value of the parameter by chance, so even if a claim about the true value is correct, the estimate will generally not match it exactly. A \textit{hypothesis test} asks whether the gap between the estimate and the claimed value is too large to be explained by chance. Consider a parameter $\theta$, as in Lecture 1, and its estimate $\hat{\theta}$. The claim to be tested, called the \textit{null hypothesis}, is that the true value of $\theta$ equals some specified value $\theta_0$,
+\begin{equation}\label{eq:null}
+  H_0 : \theta = \theta_0 .
+\end{equation}
+The test measures the gap between $\hat{\theta}$ and $\theta_0$ relative to the estimate's \textit{standard error} $\mathrm{SE}(\hat{\theta})$, the typical size of the difference between the estimate and the true value for a sample of the given size. This comparison is summarized by the \textit{$t$-statistic}
+\begin{equation}\label{eq:tstat-gen}
+  t = \frac{\hat{\theta} - \theta_0}{\mathrm{SE}(\hat{\theta})} ,
+\end{equation}
+which shows how many standard errors the estimate lies from $\theta_0$.
+
+Because the estimate is computed from random data, the $t$-statistic is itself random. If the null hypothesis is true, the $t$-statistic is usually close to zero, and a value far from zero is unlikely, though not impossible. The test therefore sets a threshold $c$, called the \textit{critical value}, such that if the null hypothesis were true, $|t|$ would exceed $c$ with only a small probability, conventionally 5\%. The critical value depends on the probability distribution of the $t$-statistic when the null hypothesis is true. If the observed $|t|$ exceeds $c$, the data would be very unusual if the null hypothesis were true, so unusual that we conclude that the null hypothesis is false. The null hypothesis is then said to be \textit{rejected}. Under this rule, a true null hypothesis is rejected by mistake only 5\% of the time.
+
+\section{Testing the CAPM}\label{sec:testing}
+
+The hypothesis test of Section~\ref{sec:tstats} can now be used to test the CAPM, one asset at a time. The parameter is $\alpha_i$, and the null hypothesis is Equation~\eqref{eq:alpha}, $H_0 : \alpha_i = 0$. Setting $\theta = \alpha_i$ and $\theta_0 = 0$ in Equation~\eqref{eq:tstat-gen} gives the $t$-statistic of an estimated alpha,
+\begin{equation}\label{eq:tstat}
+  t = \frac{\hat{\alpha}_i}{\mathrm{SE}(\hat{\alpha}_i)} .
+\end{equation}
+Finding the critical value requires the distribution of this $t$-statistic when the null hypothesis is true. Statistical theory shows that, in large samples, this distribution is approximately the \textit{standard normal distribution}, the bell curve with mean zero and standard deviation one.\footnote{The standard errors in this lecture are the \textit{heteroskedasticity-robust} standard errors of White (1980), with a small-sample adjustment often labeled HC1. The textbook formula for the standard error of an OLS estimate assumes that the conditional variance of the error, here the variance of $\varepsilon_{i,n}$ in Equation~\eqref{eq:capm-reg} given the market's return, is the same in every period. Robust standard errors drop this assumption and remain valid when the conditional variance varies stochastically, which is called \textit{heteroskedasticity}. Intuitively, the part of an asset's return that the market does not explain can be more volatile in some months than in others, for example in months when the market moves sharply, and robust standard errors account for this. The interested reader can consult White (1980) for further details.} A standard normal random variable exceeds 1.96 in absolute value with probability 5\%, so the critical value is $c = 1.96$, and the CAPM is rejected for asset $i$ if $|t|$ exceeds 1.96.
+
+For the 12 industries, Table~\ref{tab:tstats} reports the $t$-statistics of the alphas in Table~\ref{tab:industries}. Only one of the 12 industries, the residual category Other, has $|t|$ above 1.96. Industry by industry, the data rarely reject Equation~\eqref{eq:alpha}.
+
+\begin{table}[H]
+  \centering
+  \caption{$t$-statistics of the estimated alphas in Table~\ref{tab:industries}.}
+  \label{tab:tstats}
+  \input{output/table2_industry_tstats.tex}
+\end{table}
+
+\section{Multi-Factor Models}
+
+Evidence against the CAPM has turned the empirical literature toward models in which more than one risk is priced, that is, toward versions of Equation~\eqref{eq:factor} with $K > 1$. Although industry portfolios rarely reject the CAPM, portfolios formed by sorting stocks on other characteristics do. The best-known example is \textit{value stocks}, the 30\% of stocks with the highest ratio of book value (the accounting value of the firm's equity) to market value, which are cheap relative to their accounting value. Table~\ref{tab:value} estimates Equation~\eqref{eq:capm-reg} for value stocks. They have a beta of 1.00, the same as the market, yet earn an average excess return of 0.84\% per month against the market's 0.59\%. Their alpha of 0.25\% per month has a $t$-statistic of 2.7, so the CAPM is rejected. This higher average return is known as the \textit{value premium}.
+
+\begin{table}[H]
+  \centering
+  \caption{OLS estimates of Equation~\eqref{eq:capm-reg} for value stocks, July 1963 to December 2025, with the market's average excess return for comparison. Returns and alphas are in percent per month.}
+  \label{tab:value}
+  \input{output/table3_value_capm.tex}
+\end{table}
+
+The value premium is the situation ruled out at the start of the lecture. By the CAPM's measure, value stocks and the market carry the same risk, yet they offer different expected returns. As a consequence, only two explanations are possible. Either the market is not efficient, so that investors leave a profitable trade untaken, or the CAPM omits a risk that investors are paid to bear. Multi-factor models take the second view, allowing assets to carry priced risks other than market risk, so that value stocks can earn more than the market by carrying more of such a risk.
+
+Merton (1973) gives a theoretical reason to expect such risks. He shows that when investors care about risks beyond the market's return, each such risk can carry its own price, which justifies versions of Equation~\eqref{eq:factor} with $K > 1$. Merton's theory does not, however, say which risks these are. Taking as given that several risks are priced, the empirical asset pricing literature has proposed a long series of multi-factor models. Each model represents the priced risks by \textit{factors}, the returns on portfolios designed to move with those risks. The best known is the three-factor model of Fama and French (1993), one of whose factors is built to capture the value premium of Table~\ref{tab:value}. The goal of this literature is to identify the full set of priced risks, presuming that the market is efficient. Under that presumption, a portfolio that earns a nonzero alpha under an existing model reveals a priced risk that the model omits, so later papers that find such a portfolio propose new models with additional factors to capture that risk.
+
+Because these factors do not come from theory, the case for each rests on empirical tests alone, and this runs into a problem that follows from Section~\ref{sec:tstats}. A test at the 5\% level rejects a true null hypothesis 5\% of the time, so when hundreds of candidate factors are tested on the same data, some that are not priced will appear significant by chance alone. Harvey, Liu, and Zhu (2016) count more than 300 proposed factors and argue that many are likely such false discoveries. Consistent with this concern, Hou, Xue, and Zhang (2020) find that most published return patterns fail to replicate.
+
+\section*{References}
+{\small
+\begin{description}[leftmargin=1.2em,labelindent=0pt,itemsep=2pt,font=\normalfont]
+  \item Fama, Eugene F., and Kenneth R. French (1993). ``Common Risk Factors in the Returns on Stocks and Bonds.'' \textit{Journal of Financial Economics} 33(1): 3--56.
+  \item Harvey, Campbell R., Yan Liu, and Heqing Zhu (2016). ``\ldots and the Cross-Section of Expected Returns.'' \textit{Review of Financial Studies} 29(1): 5--68.
+  \item Hou, Kewei, Chen Xue, and Lu Zhang (2020). ``Replicating Anomalies.'' \textit{Review of Financial Studies} 33(5): 2019--2133.
+  \item Lintner, John (1965). ``The Valuation of Risk Assets and the Selection of Risky Investments in Stock Portfolios and Capital Budgets.'' \textit{Review of Economics and Statistics} 47(1): 13--37.
+  \item Merton, Robert C. (1973). ``An Intertemporal Capital Asset Pricing Model.'' \textit{Econometrica} 41(5): 867--887.
+  \item Mossin, Jan (1966). ``Equilibrium in a Capital Asset Market.'' \textit{Econometrica} 34(4): 768--783.
+  \item Sharpe, William F. (1964). ``Capital Asset Prices: A Theory of Market Equilibrium under Conditions of Risk.'' \textit{Journal of Finance} 19(3): 425--442.
+  \item White, Halbert (1980). ``A Heteroskedasticity-Consistent Covariance Matrix Estimator and a Direct Test for Heteroskedasticity.'' \textit{Econometrica} 48(4): 817--838.
+\end{description}
+}
+
+\end{document}
