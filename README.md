@@ -30,9 +30,9 @@ instructor recommends the ChatGPT desktop app and its Codex interface:
    and signs in with a ChatGPT account.
 2. In the app, the student selects **ChatGPT**, switches to **Work**, and opens a
    local folder for the course. The student asks Work to clone
-   `https://github.com/cryptoeconprof/ai-research-methods-in-finance.git` into that
+   `https://github.com/cryptoeconprof/FIN4934-SP27.git` into that
    folder over HTTPS.
-3. The student selects **Codex** and opens the cloned `ai-research-methods-in-finance`
+3. The student selects **Codex** and opens the cloned `FIN4934-SP27`
    folder as the course project. That folder must be the project's primary folder
    for Codex to discover the course instructions automatically. The
    [local-project guide](https://learn.chatgpt.com/docs/projects#use-local-projects-for-folders-and-codebases)
@@ -72,7 +72,7 @@ explains how it loads the TA instructions.
 The command for an initial download is:
 
 ```bash
-git clone https://github.com/cryptoeconprof/ai-research-methods-in-finance.git
+git clone https://github.com/cryptoeconprof/FIN4934-SP27.git
 ```
 
 Students can ask the TA to download updates while preserving their work. The command

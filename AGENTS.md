@@ -17,7 +17,7 @@ presentations and research project.
   section. Include the year with dates when there is any chance of confusion.
 - Use the [lecture index](lectures/README.md) to locate each class's handout, code, data, and output. Read the
   handout's TeX source for notation, equations, and wording, and give students the PDF.
-- For chat links to files in this repository, use `https://github.com/cryptoeconprof/ai-research-methods-in-finance/blob/main/`
+- For chat links to files in this repository, use `https://github.com/cryptoeconprof/FIN4934-SP27/blob/main/`
   followed by the file path, with spaces written as `%20`.
 - Do not invent topics, readings, deadlines, grading weights, submission procedures, or restrictions on AI use.
   If a detail is not yet announced (for example, survey assignments), say so. If sources conflict, explain the
