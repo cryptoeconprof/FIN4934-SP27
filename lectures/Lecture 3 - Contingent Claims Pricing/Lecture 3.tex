@@ -1,0 +1,167 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\graphicspath{{output/}}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em}
+
+\begin{document}
+
+\begin{center}
+  {\large AI Research Methods in Finance}\\[0.25em]
+  {\large Professor Fahad Saleh}\\[0.25em]
+  \bigskip
+  {\Large\bfseries Lecture 3: Contingent Claims Pricing}\\[0.35em]
+\end{center}
+
+\vspace{0.5em}
+
+An asset with a payoff that depends on the price of another asset is known as a \textit{contingent claim}. The asset on which a contingent claim's payoff depends is called the \textit{underlying}. Crucially, because the payoff of a contingent claim is determined by the price of the underlying, the price of the contingent claim is tied to the price of the underlying. Black and Scholes (1973) and Merton (1973) made this link explicit for a prominent contingent claim, the call option, deriving a formula for its price in terms of the price of its underlying. This lecture presents that formula and then compares it with the prices of options on the S\&P 500 index. The formula turns out to be inconsistent with observed prices, and later work, such as Heston (1993) and Duffie, Pan, and Singleton (2000), develops pricing formulas under more general assumptions.
+
+\section{Call Options}
+
+A call option is a contingent claim that pays off only if the price of its underlying ends up sufficiently high. Specifically, a \textit{call option} gives its holder the right, but not the obligation, to buy the underlying at a fixed price on a fixed future date. Using that right is called \textit{exercising} the option. The fixed price is the option's \textit{strike}, denoted $K$, and the fixed date is its \textit{expiration}. To see what the option pays, let $T$ denote the date of expiration and $S_T$ the price of the underlying on that date. At expiration, the holder decides whether to exercise by comparing the strike with the price of the underlying in the market. If $S_T$ is above $K$, exercising lets the holder buy for $K$ an asset that is worth $S_T$, so the holder exercises and gains $S_T - K$. If instead $S_T$ is below $K$, exercising would mean paying $K$ for an asset that the market sells for less, so the holder does not exercise, and the option pays nothing. The option's \textit{payoff} at expiration is therefore
+\begin{equation}\label{eq:payoff}
+  \text{Payoff} =
+  \begin{cases}
+    S_T - K & \text{if } S_T > K , \\
+    0 & \text{if } S_T \leq K .
+  \end{cases}
+\end{equation}
+Figure~\ref{fig:payoff} plots this payoff against the price of the underlying at expiration. Below the strike, the payoff is zero whatever the price of the underlying. Above the strike, the payoff rises one-for-one with the price of the underlying.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.55\textwidth]{payoff.pdf}
+  \caption{The payoff at expiration of a call option with strike $K$, from Equation~\eqref{eq:payoff}.}
+  \label{fig:payoff}
+\end{figure}
+
+Equation~\eqref{eq:payoff} is what makes the call option a contingent claim, since it gives the option's payoff as a function of the underlying's price. The remainder of this lecture concerns the price of the option before expiration, when $S_T$ is not yet known.
+
+\section{The Black-Scholes Model}\label{sec:bs}
+
+The most widely known formula for the price of a call option is due to Black and Scholes (1973) and Merton (1973). It gives the price $C_t$ of a call option at a date $t$ before expiration as
+
+{\Large
+\setlength{\fboxrule}{0.8pt}%
+\setlength{\fboxsep}{12pt}%
+\begin{equation}\label{eq:bs}
+  \boxed{\;C_t = S_t \, e^{-q(T-t)} N(d_1) - K e^{-r(T-t)} N(d_2)\;}
+\end{equation}
+}
+
+where
+\begin{equation}\label{eq:d}
+  d_1 = \frac{\ln(S_t/K) + \left( r - q + \sigma^2/2 \right) (T-t)}{\sigma \sqrt{T-t}} , \qquad d_2 = d_1 - \sigma \sqrt{T-t} .
+\end{equation}
+Here $S_t$ is the price of the underlying at date $t$, $K$ is the strike, $T - t$ is the time remaining until expiration, measured in years, $r$ is the risk-free rate per year, and $q$ is the underlying's \textit{dividend yield}, the dividends that it pays per year as a fraction of its price. The input $\sigma$ is the underlying's \textit{volatility}, the standard deviation of the underlying's return over one year, which measures how variable that return is. Finally, $N(x)$ is the probability that a random variable with the standard normal distribution of Lecture 2 is at most $x$.
+
+Equation~\eqref{eq:bs} gives the price of the option as a function of the current price of its underlying. To see what this function looks like, Figure~\ref{fig:bs} adds it to the payoff diagram of Figure~\ref{fig:payoff}. The option's price resembles the payoff without being equal to it. When the underlying's price is well below the strike, the option is unlikely ever to be exercised, so its price is close to zero. When the underlying's price is well above the strike, the option is almost certain to be exercised, so its price rises almost one-for-one with the underlying's price, as the payoff does. The price and the payoff differ most near the strike, where the payoff has a kink and the price does not. The payoff has a kink because, at expiration, the holder exercises for certain above the strike and never below it. Before expiration, whether the option will be exercised is uncertain, and exercise becomes gradually more likely as the underlying's price rises, so the option's price bends gradually from flat to rising. In particular, when the underlying's price equals the strike, the payoff is zero but the option's price is positive, because the underlying's price may still rise before expiration.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.55\textwidth]{black_scholes_price.pdf}
+  \caption{The Black-Scholes price of a call option with strike $K$, from Equation~\eqref{eq:bs}, together with the payoff of Figure~\ref{fig:payoff}. The option has one year to expiration, a volatility of 30\%, a risk-free rate of 5\%, and no dividends.}
+  \label{fig:bs}
+\end{figure}
+
+\section{Risk Management}\label{sec:risk}
+
+Equation~\eqref{eq:bs} gives the price of an option at one moment, but that price changes as market conditions change, which makes holding an option risky. An investor who holds an option therefore needs to know how much the position stands to gain or lose when the market moves, and measuring this is the central concern of risk management. For a call option, the two market conditions that matter most are the price of the underlying and the underlying's volatility. The sensitivities of the option's price to these two conditions are known as \textit{delta} and \textit{vega}, and Equation~\eqref{eq:bs} determines both.
+
+\subsection{Delta}
+
+Delta measures how much the price of the option rises when the price of the underlying rises by one dollar. Formally, delta is the derivative of the option's price with respect to the price of the underlying, holding the other inputs fixed,
+\begin{equation}\label{eq:delta}
+  \Delta_t = \frac{\partial C_t}{\partial S_t} = e^{-q(T-t)} N(d_1) .
+\end{equation}
+Graphically, delta is the slope of the Black-Scholes price in Figure~\ref{fig:bs}. To see this, the left panel of Figure~\ref{fig:delta} reproduces that price and draws its slope at three prices of the underlying, and the right panel plots delta at every price of the underlying.
+
+\begin{figure}[!ht]
+  \centering
+  \includegraphics[width=0.95\textwidth]{delta.pdf}
+  \caption{Delta for the call option of Figure~\ref{fig:bs}. The left panel shows the Black-Scholes price, with its slope drawn at three prices of the underlying. The right panel shows delta, from Equation~\eqref{eq:delta}, with the same three prices marked.}
+  \label{fig:delta}
+\end{figure}
+
+Figure~\ref{fig:delta} shows that delta depends on where the underlying's price stands relative to the strike. As a benchmark, an investor who holds the underlying itself gains exactly one dollar for each dollar by which its price rises, which is a delta of exactly one. When the underlying's price is well above the strike, the option is said to be deep \textit{in the money}, and it is almost certain to be exercised. Its holder is then almost certain to end up owning the underlying, having paid the strike, which is a fixed amount. The option's price therefore moves almost one-for-one with the underlying's price, just as a position in the underlying itself would, and delta is close to one. When the underlying's price is well below the strike, the option is said to be deep \textit{out of the money}, and it is almost certain not to be exercised. Its holder is then almost certain to end up with nothing, so a change in the underlying's price hardly affects the option's price, and delta is close to zero. Between these extremes, delta rises with the underlying's price, as exercise becomes more likely. Equation~\eqref{eq:delta} confirms that delta always lies between zero and one, because $N(d_1)$ is a probability and $e^{-q(T-t)}$ is at most one.
+
+\subsection{Vega}
+
+Vega measures how much the price of the option rises when volatility rises. Formally, vega is the derivative of the option's price with respect to volatility, holding the other inputs fixed,
+\begin{equation}\label{eq:vega}
+  \mathcal{V}_t = \frac{\partial C_t}{\partial \sigma} = S_t \, e^{-q(T-t)} N'(d_1) \sqrt{T-t} ,
+\end{equation}
+where $N'(x)$, the derivative of $N$, is the height of the standard normal bell curve at $x$. Every term in Equation~\eqref{eq:vega} is positive, so vega is positive. Higher volatility therefore always raises the price of a call option.
+
+Figure~\ref{fig:vega} shows this effect in two ways. The left panel adds to Figure~\ref{fig:bs} the Black-Scholes price of the same option at a higher volatility, and the price at the higher volatility lies above the price at the lower volatility at every price of the underlying. The right panel fixes the underlying's price, at a level below the strike, and plots the option's price against volatility. The price rises with volatility, and vega is the slope of this curve.
+
+\begin{figure}[!ht]
+  \centering
+  \includegraphics[width=0.95\textwidth]{vega.pdf}
+  \caption{Vega for the call option of Figure~\ref{fig:bs}. The left panel shows the Black-Scholes price at volatilities of 30\% and 60\%, together with the payoff of Figure~\ref{fig:payoff}. The right panel shows the Black-Scholes price against volatility when the underlying's price is 80\% of the strike.}
+  \label{fig:vega}
+\end{figure}
+
+Higher volatility raises the option's price because of the shape of the payoff in Figure~\ref{fig:payoff}. Higher volatility makes both large rises and large falls in the underlying's price more likely. Large rises increase the payoff, which keeps growing as the underlying's price rises above the strike. Large falls, however, cannot push the payoff below zero, because below the strike the holder simply does not exercise.
+
+To illustrate, consider a call option with a strike of \$100, and suppose that the underlying's price at expiration will be either \$90 or \$110. The option then pays either nothing or \$10. Suppose instead that volatility is higher, so that the underlying's price at expiration will be either \$70 or \$130. The option then pays either nothing or \$30. The bad outcome is no worse for the holder, since the option pays nothing in either case, while the good outcome is three times as good. Intuitively, higher volatility adds more to what the option can gain than to what it can lose, which raises the option's price.
+
+\section{Implied Volatility}\label{sec:iv}
+
+The price at which an option trades reveals the volatility that the market is pricing for the underlying. To understand why, recall that an option is worth more when the underlying is more volatile. Investors are therefore willing to pay more for an option the more volatile they expect the underlying to be between now and expiration. The price at which the option trades thus tells us how much volatility investors expect. The higher the price at which a given option trades, the higher the volatility that the market is pricing.
+
+Equation~\eqref{eq:bs} turns this idea into a number. Since Equation~\eqref{eq:bs} gives the price of an option at any volatility, we can find the volatility at which it gives the price observed in the market. Table~\ref{tab:vol} illustrates by giving the price from Equation~\eqref{eq:bs} at four volatilities for a call option with a strike of \$100, when the underlying's price is also \$100. If this option trades in the market at \$10.45, the market is pricing a volatility of 20\%, since a lower volatility would give a price below \$10.45 and a higher volatility a price above it. If the option instead trades at \$14.23, the market is pricing a volatility of 30\%.
+
+\begin{table}[H]
+  \centering
+  \caption{The Black-Scholes price, from Equation~\eqref{eq:bs}, of a call option with a strike of \$100 at four volatilities, when the underlying's price is \$100. The other inputs are those of Figure~\ref{fig:bs}.}
+  \label{tab:vol}
+  \input{output/table1_price_by_volatility.tex}
+\end{table}
+
+The volatility found in this way is called the option's \textit{implied volatility}. Formally, let $C_t(\sigma)$ denote the price that Equation~\eqref{eq:bs} gives when volatility is $\sigma$ and the other inputs take their observed values. For an option whose market price is $C_t^{\text{mkt}}$, the implied volatility is the value of $\sigma$ that solves
+\begin{equation}\label{eq:iv}
+  C_t(\sigma) = C_t^{\text{mkt}} .
+\end{equation}
+
+We now use Equation~\eqref{eq:iv} to see what volatility the market is pricing for the S\&P 500 index. The data are the closing prices on December 1, 2026 of call options on the index that expire on September 17, 2027, from Yahoo Finance. On December 1, the index closed at $S_t = 7{,}404.20$, and the time to expiration was 290 days, or $T - t = 290/365$ years. We set $r = 4.69\%$, the one-year Treasury yield on that date from FRED, and $q = 1.08\%$, the dividend yield of the S\&P 500 at the end of November 2026 from Multpl. The sample is the 70 call options that traded on that date with strikes between 80\% and 145\% of the index's level. For each option in the sample, we solve Equation~\eqref{eq:iv} for its implied volatility.
+
+Figure~\ref{fig:iv} plots these implied volatilities against the options' strikes. Implied volatility is 27.5\% at the lowest strike, 6,000. It falls steadily as the strike rises, to 19.2\% at the strike nearest the index's level and to 12.8\% at a strike of 9,300, before rising slightly at the highest strikes. A downward-sloping pattern of this kind is known as a \textit{volatility skew}, and a pattern that rises on both sides is known as a \textit{volatility smile}.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.7\textwidth]{implied_volatility.pdf}
+  \caption{Implied volatility, from Equation~\eqref{eq:iv}, against strike for 70 call options on the S\&P 500 index that expire on September 17, 2027, at their closing prices on December 1, 2026.}
+  \label{fig:iv}
+\end{figure}
+
+Importantly, the pattern in Figure~\ref{fig:iv} does not make sense. All 70 options are contracts on the level of the S\&P 500 on September 17, 2027, so every implied volatility measures the same thing, namely how much the market expects the S\&P 500 to move between December 1, 2026 and that date. The strike of an option determines what the option pays, but it has no effect on how the S\&P 500 moves. The 70 implied volatilities should therefore be equal, and Figure~\ref{fig:iv} should show a horizontal line. Instead, the option with a strike of 6,000 implies a volatility of 27.5\%, and the option with a strike of 9,300 implies a volatility of 12.8\%, for the same S\&P 500 over the same period. The two volatilities cannot both be correct. Since the prices are those at which the options actually traded, the fault must lie with Equation~\eqref{eq:bs}, which we used to turn those prices into volatilities. Equation~\eqref{eq:bs} must leave out something that matters for the prices of options.
+
+\section{Stochastic Volatility}
+
+The implied volatilities in Figure~\ref{fig:iv} are only as reliable as Equation~\eqref{eq:bs}, because we computed them by taking Equation~\eqref{eq:bs} to be true. Recall that, for each option, we set every other input of Equation~\eqref{eq:bs} to its observed value and chose the value of $\sigma$ at which Equation~\eqref{eq:bs} matches the option's market price. The input $\sigma$ was thus the only one free to adjust, so its value has to make up for whatever Equation~\eqref{eq:bs} leaves out. Notably, Equation~\eqref{eq:bs} does leave something out, because the model of the underlying's price from which it is derived, the Black-Scholes model, makes an assumption that does not hold in reality. Such a model is said to be \textit{misspecified}. Specifically, the Black-Scholes model assumes that the volatility of the underlying never changes, which is why $\sigma$ is a single number in Equation~\eqref{eq:bs}. In reality, markets alternate unpredictably between calm periods, in which volatility is low, and turbulent periods, in which it is high. Engle (1982) introduces a model in which volatility changes randomly over time, and the literature that followed documents this behavior in asset returns. Volatility that evolves randomly is called \textit{stochastic volatility}, and Equation~\eqref{eq:bs} does not allow for it. A literature that includes Heston (1993) and Duffie, Pan, and Singleton (2000) incorporates stochastic volatility into option pricing models.
+
+\section*{References}
+{\small
+\begin{description}[leftmargin=1.2em,labelindent=0pt,itemsep=2pt,font=\normalfont]
+  \item Black, Fischer, and Myron Scholes (1973). ``The Pricing of Options and Corporate Liabilities.'' \textit{Journal of Political Economy} 81(3): 637--654.
+  \item Duffie, Darrell, Jun Pan, and Kenneth Singleton (2000). ``Transform Analysis and Asset Pricing for Affine Jump-Diffusions.'' \textit{Econometrica} 68(6): 1343--1376.
+  \item Engle, Robert F. (1982). ``Autoregressive Conditional Heteroscedasticity with Estimates of the Variance of United Kingdom Inflation.'' \textit{Econometrica} 50(4): 987--1007.
+  \item Heston, Steven L. (1993). ``A Closed-Form Solution for Options with Stochastic Volatility with Applications to Bond and Currency Options.'' \textit{Review of Financial Studies} 6(2): 327--343.
+  \item Merton, Robert C. (1973). ``Theory of Rational Option Pricing.'' \textit{Bell Journal of Economics and Management Science} 4(1): 141--183.
+\end{description}
+}
+
+\end{document}

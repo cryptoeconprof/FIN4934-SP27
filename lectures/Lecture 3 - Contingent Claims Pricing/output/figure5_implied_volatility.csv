@@ -1,0 +1,6 @@
+item,strike,value
+number of calls,,70.0
+highest implied volatility (%),6000.0,27.5
+lowest implied volatility (%),9300.0,12.8
+implied volatility at the strike nearest the index level (%),7400.0,19.2
+implied volatility at the highest strike (%),10600.0,14.0

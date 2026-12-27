@@ -6,6 +6,7 @@
 |---|---|---|---|
 | 1. Background Material (estimation, regression, and causal inference) | [PDF](<Lecture 1 - Background Material/Lecture 1.pdf>) | [code](<Lecture 1 - Background Material/code/README.md>) | [data](<Lecture 1 - Background Material/data/README.md>) |
 | 2. Risk and Return (the CAPM, estimating and testing alphas, and multi-factor models) | [PDF](<Lecture 2 - Risk and Return/Lecture 2.pdf>) | [code](<Lecture 2 - Risk and Return/code/README.md>) | [data](<Lecture 2 - Risk and Return/data/README.md>) |
+| 3. Contingent Claims Pricing (call options, the Black-Scholes formula, delta and vega, implied volatility, and stochastic volatility) | [PDF](<Lecture 3 - Contingent Claims Pricing/Lecture 3.pdf>) | [code](<Lecture 3 - Contingent Claims Pricing/code/README.md>) | [data](<Lecture 3 - Contingent Claims Pricing/data/README.md>) |
 
 See the [syllabus](../syllabus/syllabus.pdf) for the class schedule.
 
@@ -22,4 +23,6 @@ Each lecture has one folder, `Lecture N - <Topic>/`, with the same layout:
 
 Run the scripts from the lecture folder, for example `python code/figure1_coin_sampling.py`. Scripts read only
 `data/` and write only `output/`, so rerunning a script reproduces the corresponding handout item. The required
-Python packages are listed in [requirements.txt](../requirements.txt). All data are public.
+Python packages are listed in [requirements.txt](../requirements.txt). All data are public. The option prices of
+Lecture 3 are not stored here, because their source allows personal use only: run `python code/get_data.py` in that
+lecture's folder to download them, as its [data guide](<Lecture 3 - Contingent Claims Pricing/data/README.md>) explains.

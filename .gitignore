@@ -8,6 +8,9 @@
 *.synctex.gz
 *.xdv
 
+# Lecture data that each user downloads (its source allows personal use only; see the lecture's data guide)
+lectures/*/data/yahoo/
+
 # Local credentials and editor files
 .env
 .env.*
