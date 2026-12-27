@@ -1,0 +1,138 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\graphicspath{{output/}}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em}
+
+\begin{document}
+
+\begin{center}
+  {\large AI Research Methods in Finance}\\[0.25em]
+  {\large Professor Fahad Saleh}\\[0.25em]
+  \bigskip
+  {\Large\bfseries Lecture 4: Volatility}\\[0.35em]
+\end{center}
+
+\vspace{0.5em}
+
+Lecture 3 concluded that the volatility of asset returns is not constant but changes randomly over time, which is known as \textit{stochastic volatility}. Engle (1982) and Bollerslev (1986) develop a model of how volatility evolves, known as the GARCH model. This lecture presents that model and estimates it on the returns of the U.S.\ stock market. The lecture then examines how changes in volatility relate to returns, following French, Schwert, and Stambaugh (1987). The central idea is that when volatility turns out higher than investors anticipated, investors require a higher return to hold stocks, so stock prices fall. The lecture finds this pattern in the data, in that months in which volatility is higher than anticipated tend to be months of low returns.
+
+\section{Stochastic Volatility}\label{sec:sv}
+
+The size of the stock market's daily swings changes over time, and periods of large swings tend to last. To see this, Figure~\ref{fig:returns} plots the return of the U.S.\ stock market on each day from July 1926 to December 2025, using Kenneth French's public data library. Here the market is the portfolio of all U.S.\ stocks, as in Lecture 2. In some periods, the market often rises or falls by several percent in a day, whereas in others it rarely moves by as much as one percent. For example, the market moved by more than 2\% in a day on 25\% of the days from 1930 to 1934 and on 25\% of the days from 2008 to 2009, but on only 1\% of the days from 1950 to 1969. Volatility, the standard deviation of returns, measures the size of these swings, so Figure~\ref{fig:returns} shows that volatility is high in some periods and low in others. The figure also shows that volatility is \textit{persistent}, meaning that a turbulent day tends to be followed by more turbulent days and a calm day by more calm days.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.80\textwidth]{daily_returns.pdf}
+  \caption{The daily return of the U.S.\ stock market, July 1926 to December 2025.}
+  \label{fig:returns}
+\end{figure}
+
+\section{The GARCH Model}\label{sec:garch}
+
+Engle (1982) introduces a model that generates the persistence in Figure~\ref{fig:returns}, and Bollerslev (1986) generalizes it into the GARCH model. The model describes the returns of consecutive days. Let $r_t$ denote the market's return on day $t$ minus its average daily return, so that $r_t$ has mean zero. The model takes this mean to be zero on every day, whatever the returns on earlier days were. The model works with the variance of $r_t$, which is the square of its volatility, and it takes this variance to depend on what happened before day $t$. Specifically, let $\sigma_t^2$ denote the variance of $r_t$ given the returns on all earlier days. It measures how large the return of day $t$ is likely to be, as judged at the end of day $t-1$, so $\sigma_t$ is the volatility of day $t$ as of that time.
+
+The model builds this variance from squared returns. Because $r_t$ has mean zero, its variance is the value that $r_t^2$ takes on average, so the squared return of a day indicates how high the variance was on that day. A day with a large return in either direction, and hence a large squared return, was probably a day of high variance. Because volatility is persistent, the GARCH model sets today's variance from yesterday's squared return and from yesterday's variance,
+
+{\Large
+\setlength{\fboxrule}{0.8pt}%
+\setlength{\fboxsep}{12pt}%
+\begin{equation}\label{eq:garch}
+  \boxed{\;\sigma_t^2 = \omega + \alpha \, r_{t-1}^2 + \beta \, \sigma_{t-1}^2\;}
+\end{equation}
+}
+
+\noindent where $\omega$, $\alpha$, and $\beta$ are positive constants.
+
+The last two terms of Equation~\eqref{eq:garch} capture the two features of Figure~\ref{fig:returns}, that volatility changes over time and that it is persistent. The term $\alpha \, r_{t-1}^2$ makes volatility change by responding to news. A large return yesterday, whether positive or negative, indicates that important news reached the market, and this term raises today's variance in proportion to the square of that return. A large return thus raises volatility going forward. The term $\beta \, \sigma_{t-1}^2$ makes volatility persistent. It carries a fraction $\beta$ of yesterday's variance over to today, so a turbulent market tends to stay turbulent and a calm market tends to stay calm. Yesterday's variance itself reflects the returns of the days before it, so through this term a large return keeps raising the variance for many days. If the variance were instead the same on every day, large returns would be scattered evenly over time, and Figure~\ref{fig:returns} would show no turbulent or calm periods. Finally, the constant $\omega$ is the part of today's variance that does not depend on what happened before. Every day brings some uncertainty of its own, because news can arrive even after a long calm period, so the market is never free of risk.
+
+\section{Maximum Likelihood}\label{sec:ml}
+
+The constants $\omega$, $\alpha$, and $\beta$ in Equation~\eqref{eq:garch} are the parameters of the model. They are unknown and must be estimated from the data. Lecture 1 defined an estimator as any rule that turns the data into a guess of an unknown parameter. \textit{Maximum likelihood} is one such rule. It chooses the parameter values under which the observed data are most likely. Under standard conditions, it is consistent, meaning, as in Lecture 1, that its estimates approach the true parameter values as more data are collected.
+
+To see how the method works, consider first a simpler model in which the variance is the same on every day. Suppose that the returns of the $T$ days in the sample, $r_1, \dots, r_T$, are independent draws from a normal distribution with mean zero and an unknown variance $\sigma^2$. The normal distribution describes how likely each value of a return is through its bell curve, whose height at a return $r$ is
+\begin{equation}\label{eq:density}
+  f(r) = \frac{1}{\sqrt{2 \pi \sigma^2}} \, e^{-r^2 / (2 \sigma^2)} .
+\end{equation}
+Returns near $r$ are more likely the higher $f(r)$ is. Because the returns are independent, the likelihood of the whole sample is the product $f(r_1) \times \dots \times f(r_T)$. It is convenient to work with the natural logarithm of this product, called the \textit{log-likelihood}, because the logarithm of a product is a sum. Because the logarithm is an increasing function, the value of $\sigma^2$ at which the product is largest is also the value at which its logarithm is largest. By Equation~\eqref{eq:density}, the log-likelihood is
+\begin{equation}\label{eq:loglik}
+  \ell(\sigma^2) = \sum_{t=1}^{T} \ln f(r_t) = -\frac{T}{2} \ln\left( 2 \pi \sigma^2 \right) - \frac{1}{2 \sigma^2} \sum_{t=1}^{T} r_t^2 .
+\end{equation}
+The maximum likelihood estimate is the value of $\sigma^2$ that maximizes Equation~\eqref{eq:loglik}. Treating $\sigma^2$ as a single variable and setting the derivative of $\ell$ with respect to it equal to zero gives $-T / (2 \sigma^2) + \sum_{t=1}^{T} r_t^2 / (2 \sigma^4) = 0$, so the estimate is
+\begin{equation}\label{eq:mle}
+  \hat{\sigma}^2 = \frac{1}{T} \sum_{t=1}^{T} r_t^2 ,
+\end{equation}
+the average squared return. The derivative is positive for smaller values of $\sigma^2$ and negative for larger ones, so this value is a maximum. Maximum likelihood thus delivers the natural estimate of a variance, because, as in Section~\ref{sec:garch}, the variance of a return with mean zero is the value that its square takes on average.
+
+The GARCH model is estimated in the same way, with one difference. The returns are no longer independent, because the variance of each day depends on the returns before it. The likelihood of the sample is then the likelihood of the first return, times the likelihood of the second return given the first, and so on through the last day. For any values of $\omega$, $\alpha$, and $\beta$, Equation~\eqref{eq:garch} gives the variance $\sigma_t^2$ of every day from the returns before it. We treat each $r_t$ as normally distributed with mean zero and variance $\sigma_t^2$ given the returns before it. The likelihood of the sample is therefore again a product of bell-curve heights, one for each day, where the height for day $t$ is Equation~\eqref{eq:density} with $\sigma_t^2$ in place of $\sigma^2$. Taking the logarithm gives
+\begin{equation}\label{eq:garch-loglik}
+  \ell(\omega, \alpha, \beta) = -\frac{1}{2} \sum_{t=1}^{T} \left[ \ln\left( 2 \pi \sigma_t^2 \right) + \frac{r_t^2}{\sigma_t^2} \right] .
+\end{equation}
+The estimates $\hat{\omega}$, $\hat{\alpha}$, and $\hat{\beta}$ are the values that maximize Equation~\eqref{eq:garch-loglik}, and without normality they remain consistent, in which case they are called quasi-maximum likelihood estimates (Bollerslev and Wooldridge, 1992). Intuitively, they are the values for which the model's variance is high on the days with large returns and low on the days with small returns. Unlike Equation~\eqref{eq:mle}, they have no formula, so a computer finds them by searching over values of $\omega$, $\alpha$, and $\beta$. Table~\ref{tab:garch} reports the estimates from the 26,151 daily returns of the market from July 1, 1926 to December 31, 2025.
+
+\begin{table}[H]
+  \centering
+  \caption{Maximum likelihood estimates of Equation~\eqref{eq:garch} for the daily returns of the U.S.\ stock market, July 1, 1926 to December 31, 2025. Returns are in percent per day.}
+  \label{tab:garch}
+  \input{output/table1_garch_estimates.tex}
+\end{table}
+
+The estimate $\hat{\alpha} = 0.1035$ means that approximately one tenth of yesterday's squared return is added to today's variance, and the estimate $\hat{\beta} = 0.8858$ means that approximately 89\% of yesterday's variance carries over to today. The estimate $\hat{\omega} = 0.0132$ means that each day brings a variance of approximately 0.0132 of its own. The volatility of the market therefore responds to large returns and is persistent.
+
+\section{Volatility and Returns}\label{sec:returns}
+
+French, Schwert, and Stambaugh (1987) show that the market's return is low in months in which volatility turns out higher than investors anticipated. Intuitively, investors then find the market riskier than they had thought, and because volatility is persistent, as Figure~\ref{fig:returns} shows, they expect it to remain riskier in the months that follow. They therefore require a higher return to hold the market. The price of the market is the value today of its future dividends, discounted at the return that investors require, and the same dividends discounted at a higher rate are worth less today. The price of the market therefore falls. An unanticipated increase in volatility is thus accompanied by a low return in the month in which it occurs.
+
+To examine this relation in the data, we need the part of each month's volatility that investors did not anticipate, and the estimated GARCH model provides a measure of it. In the model, the volatility of day $t$ is $\sigma_t$. We compute it for every day in the sample from Equation~\eqref{eq:garch}, using the estimates in Table~\ref{tab:garch} in place of the unknown parameters, and we take those estimates as known to investors throughout. To obtain the volatility of a month, we add up the variances of its days. A month's return is approximately the sum of its daily returns. In the model, $r_t$ has mean zero whatever the earlier returns were, so earlier returns do not indicate whether a later return will be positive or negative. The returns of different days are therefore uncorrelated in the model. The variance of a sum of uncorrelated returns is the sum of their variances. We therefore measure the volatility of month $n$ by
+\begin{equation}\label{eq:realized}
+  V_n = \sqrt{\textstyle\sum_{t \text{ in month } n} \sigma_t^2} .
+\end{equation}
+
+Investors cannot know $V_n$ before month $n$ begins, because the variances of its days after the first depend on the returns during the month. The \textit{anticipated volatility} of month $n$ is
+\begin{equation}\label{eq:anticipated}
+  A_n = \sqrt{\textstyle\sum_{t \text{ in month } n} \mathbb{E}_{n-1}\!\left[ \sigma_t^2 \right]} ,
+\end{equation}
+where $\mathbb{E}_{n-1}[\sigma_t^2]$ denotes the expected value of $\sigma_t^2$ given the returns up to the end of month $n-1$, which Equation~\eqref{eq:garch} and the model's zero mean determine. The \textit{unanticipated volatility} of month $n$ is the difference,
+\begin{equation}\label{eq:unanticipated}
+  U_n = V_n - A_n .
+\end{equation}
+By Equation~\eqref{eq:garch}, large returns in either direction raise the variances of the days that follow, so $U_n$ is positive when the returns during month $n$ are larger in size than investors anticipated.
+
+We then relate the market's excess return in each month to that month's unanticipated volatility. Let $R_{m,n} - R_{f,n}$ denote the market's excess return in month $n$, as in Lecture 2. Using the 1,193 months from August 1926 to December 2025, we estimate by OLS the regression
+\begin{equation}\label{eq:reg}
+  R_{m,n} - R_{f,n} = \gamma_0 + \gamma_1 U_n + \varepsilon_n .
+\end{equation}
+The coefficient $\gamma_1$ measures how the excess return of a month varies with the volatility that arrived unanticipated during that month. Table~\ref{tab:returns} reports its estimate.
+
+\begin{table}[H]
+  \centering
+  \caption{OLS estimate of $\gamma_1$ in Equation~\eqref{eq:reg}, August 1926 to December 2025. Returns and volatilities are in percent per month. The $t$-statistic is computed as in Lecture 2, treating the estimates in Table~\ref{tab:garch} as the true values of the parameters.}
+  \label{tab:returns}
+  \input{output/table2_returns_and_volatility.tex}
+\end{table}
+
+The estimate of $\gamma_1$ is $-1.43$, with a $t$-statistic of $-6.6$. The absolute value of the $t$-statistic is well above the critical value of 1.96 from Lecture 2, so the hypothesis $\gamma_1 = 0$ is rejected. In a month in which volatility is one percentage point higher than anticipated, the market's excess return is lower by approximately 1.4 percentage points on average. Unanticipated increases in volatility are therefore accompanied by low returns.
+
+\section*{References}
+
+{\small
+\begin{description}[leftmargin=1.2em,labelindent=0pt,itemsep=2pt,font=\normalfont]
+  \item Bollerslev, Tim (1986). ``Generalized Autoregressive Conditional Heteroskedasticity.'' \textit{Journal of Econometrics} 31(3): 307--327.
+  \item Bollerslev, Tim, and Jeffrey M. Wooldridge (1992). ``Quasi-Maximum Likelihood Estimation and Inference in Dynamic Models with Time-Varying Covariances.'' \textit{Econometric Reviews} 11(2): 143--172.
+  \item Engle, Robert F. (1982). ``Autoregressive Conditional Heteroscedasticity with Estimates of the Variance of United Kingdom Inflation.'' \textit{Econometrica} 50(4): 987--1007.
+  \item French, Kenneth R., G. William Schwert, and Robert F. Stambaugh (1987). ``Expected Stock Returns and Volatility.'' \textit{Journal of Financial Economics} 19(1): 3--29.
+\end{description}
+}
+
+\end{document}

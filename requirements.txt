@@ -5,3 +5,4 @@ scipy>=1.13
 statsmodels>=0.14
 matplotlib>=3.8
 yfinance>=1.0   # Lecture 3: downloads option prices from Yahoo Finance
+arch>=7.0       # Lecture 4: estimates the GARCH model

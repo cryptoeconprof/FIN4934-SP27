@@ -7,6 +7,7 @@
 | 1. Background Material (estimation, regression, and causal inference) | [PDF](<Lecture 1 - Background Material/Lecture 1.pdf>) | [code](<Lecture 1 - Background Material/code/README.md>) | [data](<Lecture 1 - Background Material/data/README.md>) |
 | 2. Risk and Return (the CAPM, estimating and testing alphas, and multi-factor models) | [PDF](<Lecture 2 - Risk and Return/Lecture 2.pdf>) | [code](<Lecture 2 - Risk and Return/code/README.md>) | [data](<Lecture 2 - Risk and Return/data/README.md>) |
 | 3. Contingent Claims Pricing (call options, the Black-Scholes formula, delta and vega, implied volatility, and stochastic volatility) | [PDF](<Lecture 3 - Contingent Claims Pricing/Lecture 3.pdf>) | [code](<Lecture 3 - Contingent Claims Pricing/code/README.md>) | [data](<Lecture 3 - Contingent Claims Pricing/data/README.md>) |
+| 4. Volatility (stochastic volatility, the GARCH model, maximum likelihood, and volatility and returns) | [PDF](<Lecture 4 - Volatility/Lecture 4.pdf>) | [code](<Lecture 4 - Volatility/code/README.md>) | [data](<Lecture 4 - Volatility/data/README.md>) |
 
 See the [syllabus](../syllabus/syllabus.pdf) for the class schedule.
 
