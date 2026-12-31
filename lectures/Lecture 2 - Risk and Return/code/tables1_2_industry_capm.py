@@ -1,7 +1,7 @@
 """Tables 1 and 2 of Lecture 2: CAPM regressions for the 12 industry portfolios.
 
 For each industry i, estimates by OLS the CAPM regression of the handout (section "Estimating Alphas and Betas"),
-    R_i - R_f = alpha_i + beta_i * (R_m - R_f) + error,
+    r_i - r_f = alpha_i + beta_i * (r_m - r_f) + error,
 on monthly data from July 1963 to December 2025. Table 1 reports beta_i and alpha_i. Table 2
 reports the t-statistic of alpha_i (handout section "Standard Errors and t-Statistics"), with the heteroskedasticity-robust standard errors
 of White (1980) (statsmodels HC1), which remain valid when the conditional variance of the error varies.
