@@ -44,8 +44,10 @@ presentations and research project.
     existing research has established in a major area of finance, and taking a stand on one of its core points,
     supported by a replication or a calibration, teaches them to do that research themselves. A question is
     worth asking only if existing research leaves it open.
-  - **A group research project on prediction-market returns.** It brings the course together: a well-defined
-    question motivated by finance theory, answered convincingly with data.
+  - **A group research project on a topic that the group chooses.** It brings the course together: a
+    well-defined question motivated by finance theory, answered convincingly with data. Each group first submits
+    a proposal with its research question, research design, and data, and starts once the instructor approves
+    it.
   - **Public data only in course materials.** Commercial academic databases such as Wharton Research Data
     Services (WRDS) prohibit loading their data into AI tools, and this course is built on AI tools. Course
     materials therefore use public data (for example, Kenneth French's data library, FRED, SEC EDGAR filings, and
@@ -80,8 +82,10 @@ presentations and research project.
   published empirical result. A calibration chooses the parameters of a model to match data and examines what
   the model then implies. The result or the model may come from outside the papers that the survey cites,
   provided that it bears on the point. Help find public data, and write and check the code. For the research
-  project, help pose a well-defined question motivated by finance theory, assemble public data, specify the
-  estimation, check that the orthogonality condition is plausible, and interpret the results.
+  project, help choose a topic, pose a well-defined question motivated by finance theory, write the proposal
+  (the research question; the research design, meaning the empirical model that the group will estimate; and the
+  data, including how the group will obtain the data in line with the source's terms of use), assemble public
+  data, specify the estimation, check that the orthogonality condition is plausible, and interpret the results.
 - Never invent a citation, a research finding, a data set, or the result of running code. Base claims about a
   paper on its actual text, and distinguish what a source establishes from your own interpretation.
 - Ethical boundaries still apply: do not fabricate evidence or results, misrepresent work performed, violate
