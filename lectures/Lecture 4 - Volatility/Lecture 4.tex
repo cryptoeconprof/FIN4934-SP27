@@ -109,9 +109,9 @@ where $\mathbb{E}_{n-1}[\sigma_t^2]$ denotes the expected value of $\sigma_t^2$ 
 \end{equation}
 By Equation~\eqref{eq:garch}, large returns in either direction raise the variances of the days that follow, so $U_n$ is positive when the returns during month $n$ are larger in size than investors anticipated.
 
-We then relate the market's excess return in each month to that month's unanticipated volatility. Let $R_{m,n} - R_{f,n}$ denote the market's excess return in month $n$, as in Lecture 2. Using the 1,193 months from August 1926 to December 2025, we estimate by OLS the regression
+We then relate the market's excess return in each month to that month's unanticipated volatility. Let $r_{m,n} - r_{f,n}$ denote the market's excess return in month $n$, as in Lecture 2. Using the 1,193 months from August 1926 to December 2025, we estimate by OLS the regression
 \begin{equation}\label{eq:reg}
-  R_{m,n} - R_{f,n} = \gamma_0 + \gamma_1 U_n + \varepsilon_n .
+  r_{m,n} - r_{f,n} = \gamma_0 + \gamma_1 U_n + \varepsilon_n .
 \end{equation}
 The coefficient $\gamma_1$ measures how the excess return of a month varies with the volatility that arrived unanticipated during that month. Table~\ref{tab:returns} reports its estimate.
 

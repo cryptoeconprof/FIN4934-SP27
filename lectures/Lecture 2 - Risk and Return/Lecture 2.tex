@@ -32,13 +32,13 @@ A core insight of the finance literature is that differences in expected returns
 
 Empirical work in finance typically describes the relationship between risk and expected returns with a simple structure. Each source of risk that investors are paid to bear has a \textit{price}, the expected excess return on an asset that carries one unit of that risk and none of any other, and each asset carries some \textit{quantity} of each such risk. An asset's expected excess return is then the sum of prices times quantities:
 \begin{equation}\label{eq:factor}
-  \mathbb{E}\left[R_i - R_f\right] = \beta_{i,1}\lambda_1 + \beta_{i,2}\lambda_2 + \dots + \beta_{i,K}\lambda_K .
+  \mathbb{E}\left[r_i - r_f\right] = \beta_{i,1}\lambda_1 + \beta_{i,2}\lambda_2 + \dots + \beta_{i,K}\lambda_K .
 \end{equation}
-Here $R_i$ is the return on asset $i$ over a period, the percentage change in the value of an investment in the asset, including any dividends, and $R_f$ is the risk-free rate, the return on a Treasury bill maturing at the end of the period. The difference $R_i - R_f$ is the asset's \textit{excess return}, what it earns beyond a risk-free investment, and $\mathbb{E}[R_i - R_f]$ is therefore its \textit{expected excess return}. There are $K$ priced risks, indexed by $k = 1, \dots, K$. The price of risk $k$ is $\lambda_k$, which is the same for every asset, and asset $i$'s quantity of risk $k$ is $\beta_{i,k}$, which measures how strongly the asset's return moves with that risk. The right-hand side of Equation~\eqref{eq:factor} is the asset's \textit{risk premium}, the compensation it earns for bearing risk. Equation~\eqref{eq:factor} thus makes precise the idea that expected returns differ across assets because of risk, since two assets can differ in expected return only if they carry different quantities of priced risk.
+Here $r_i$ is the return on asset $i$ over a period, the percentage change in the value of an investment in the asset, including any dividends, and $r_f$ is the risk-free rate, the return on a Treasury bill maturing at the end of the period. The difference $r_i - r_f$ is the asset's \textit{excess return}, what it earns beyond a risk-free investment, and $\mathbb{E}[r_i - r_f]$ is therefore its \textit{expected excess return}. There are $K$ priced risks, indexed by $k = 1, \dots, K$. The price of risk $k$ is $\lambda_k$, which is the same for every asset, and asset $i$'s quantity of risk $k$ is $\beta_{i,k}$, which measures how strongly the asset's return moves with that risk. The right-hand side of Equation~\eqref{eq:factor} is the asset's \textit{risk premium}, the compensation it earns for bearing risk. Equation~\eqref{eq:factor} thus makes precise the idea that expected returns differ across assets because of risk, since two assets can differ in expected return only if they carry different quantities of priced risk.
 
 We define an asset's \textit{alpha} as the difference between its expected excess return and its risk premium,
 \begin{equation}\label{eq:alpha-gen}
-  \alpha_i = \mathbb{E}\left[R_i - R_f\right] - \left( \beta_{i,1}\lambda_1 + \beta_{i,2}\lambda_2 + \dots + \beta_{i,K}\lambda_K \right) .
+  \alpha_i = \mathbb{E}\left[r_i - r_f\right] - \left( \beta_{i,1}\lambda_1 + \beta_{i,2}\lambda_2 + \dots + \beta_{i,K}\lambda_K \right) .
 \end{equation}
 By Equation~\eqref{eq:factor}, alpha must be zero:
 \begin{equation}\label{eq:alpha}
@@ -50,17 +50,17 @@ A nonzero alpha would mean that an asset offers an expected return over and abov
 
 The CAPM provides a theory which finds that only one risk is priced, \textit{market risk}. More concretely, under the CAPM, Equation~\eqref{eq:factor} becomes
 \begin{equation}\label{eq:capm-lambda}
-  \mathbb{E}\left[R_i - R_f\right] = \beta_i \lambda ,
+  \mathbb{E}\left[r_i - r_f\right] = \beta_i \lambda ,
 \end{equation}
 where $\lambda$ is the price of market risk and the asset's \textit{beta} $\beta_i$ is its quantity of market risk, given by
 \begin{equation}\label{eq:beta}
-  \beta_i = \frac{\mathrm{Cov}(R_i - R_f,\, R_m - R_f)}{\mathrm{Var}(R_m - R_f)} ,
+  \beta_i = \frac{\mathrm{Cov}(r_i - r_f,\, r_m - r_f)}{\mathrm{Var}(r_m - r_f)} ,
 \end{equation}
-with $R_m$ the return on the market, the portfolio of all stocks. As Section~\ref{sec:framework} noted for any quantity of risk, beta reflects how strongly the asset's return moves with the market's return. Hence, it measures market risk.
+with $r_m$ the return on the market, the portfolio of all stocks. As Section~\ref{sec:framework} noted for any quantity of risk, beta reflects how strongly the asset's return moves with the market's return. Hence, it measures market risk.
 
 With the quantity of market risk defined, it remains to identify its price, which follows from Equation~\eqref{eq:capm-lambda}. Recall that the price of a risk is the expected excess return on an asset that carries one unit of that risk and none of any other. The market itself is such an asset, because by Equation~\eqref{eq:beta} its beta equals one. Applying Equation~\eqref{eq:capm-lambda} to the market therefore gives
 \begin{equation}\label{eq:lambda}
-  \lambda = \mathbb{E}\left[R_m - R_f\right] ,
+  \lambda = \mathbb{E}\left[r_m - r_f\right] ,
 \end{equation}
 so the price of market risk is the \textit{market risk premium}, the market's expected excess return. Substituting Equation~\eqref{eq:lambda} into Equation~\eqref{eq:capm-lambda} gives the CAPM:
 
@@ -68,7 +68,7 @@ so the price of market risk is the \textit{market risk premium}, the market's ex
 \setlength{\fboxrule}{0.8pt}%
 \setlength{\fboxsep}{12pt}%
 \begin{equation}\label{eq:sml}
-  \boxed{\;\mathbb{E}\left[R_i - R_f\right] = \beta_i \, \mathbb{E}\left[R_m - R_f\right]\;}
+  \boxed{\;\mathbb{E}\left[r_i - r_f\right] = \beta_i \, \mathbb{E}\left[r_m - r_f\right]\;}
 \end{equation}
 }
 
@@ -76,21 +76,21 @@ An asset with $\beta_i = 1$ carries the same quantity of market risk as the mark
 
 Applying Equation~\eqref{eq:alpha-gen} to the CAPM, an asset's alpha is the difference between its expected excess return and its CAPM risk premium,
 \begin{equation}\label{eq:alpha-def}
-  \alpha_i = \mathbb{E}\left[R_i - R_f\right] - \beta_i \, \mathbb{E}\left[R_m - R_f\right] .
+  \alpha_i = \mathbb{E}\left[r_i - r_f\right] - \beta_i \, \mathbb{E}\left[r_m - r_f\right] .
 \end{equation}
 
 \section{Estimating Alphas and Betas}
 
 Testing whether alphas are zero requires data, but Equation~\eqref{eq:sml} is a statement about expected returns. Crucially, expected returns are not observed. This is because an asset's expected return is its average return across all the outcomes that could possibly occur. However, in any given period, only one of these outcomes actually occurs. The return that an asset earns in a given period is its \textit{realized} return, and the data contain only realized returns, not the full set of possible returns. To relate realized returns to expected returns, note that a realized return can always be written as its expected value plus a \textit{surprise}, defined as the difference between the realized return and its expected value. Notably, the surprise has expected value zero, reflecting the fact that realized returns are, on average, equal to expected returns. For the excess returns of asset $i$ and of the market in period $n$, this identity reads
 \begin{align}
-  R_{i,n} - R_{f,n} &= \mathbb{E}\left[R_i - R_f\right] + u_{i,n} , \label{eq:surprise-i} \\
-  R_{m,n} - R_{f,n} &= \mathbb{E}\left[R_m - R_f\right] + u_{m,n} , \label{eq:surprise-m}
+  r_{i,n} - r_{f,n} &= \mathbb{E}\left[r_i - r_f\right] + u_{i,n} , \label{eq:surprise-i} \\
+  r_{m,n} - r_{f,n} &= \mathbb{E}\left[r_m - r_f\right] + u_{m,n} , \label{eq:surprise-m}
 \end{align}
 where $n = 1, \dots, N$ indexes periods, which are months in the data below.
 
-These identities, combined with the definition of alpha in Equation~\eqref{eq:alpha-def}, express the CAPM in terms of realized returns. Substituting Equation~\eqref{eq:alpha-def} into Equation~\eqref{eq:surprise-i} gives $R_{i,n} - R_{f,n} = \alpha_i + \beta_i\,\mathbb{E}[R_m - R_f] + u_{i,n}$. Replacing $\mathbb{E}[R_m - R_f]$ with $R_{m,n} - R_{f,n} - u_{m,n}$, by Equation~\eqref{eq:surprise-m}, then gives
+These identities, combined with the definition of alpha in Equation~\eqref{eq:alpha-def}, express the CAPM in terms of realized returns. Substituting Equation~\eqref{eq:alpha-def} into Equation~\eqref{eq:surprise-i} gives $r_{i,n} - r_{f,n} = \alpha_i + \beta_i\,\mathbb{E}[r_m - r_f] + u_{i,n}$. Replacing $\mathbb{E}[r_m - r_f]$ with $r_{m,n} - r_{f,n} - u_{m,n}$, by Equation~\eqref{eq:surprise-m}, then gives
 \begin{equation}\label{eq:capm-reg}
-  R_{i,n} - R_{f,n} = \alpha_i + \beta_i \left( R_{m,n} - R_{f,n} \right) + \varepsilon_{i,n} , \qquad \varepsilon_{i,n} = u_{i,n} - \beta_i u_{m,n} .
+  r_{i,n} - r_{f,n} = \alpha_i + \beta_i \left( r_{m,n} - r_{f,n} \right) + \varepsilon_{i,n} , \qquad \varepsilon_{i,n} = u_{i,n} - \beta_i u_{m,n} .
 \end{equation}
 The error $\varepsilon_{i,n}$ is not the asset's surprise $u_{i,n}$. It is what remains of the asset's surprise after removing the part that moves with the market's surprise. Because both surprises have expected value zero, $\varepsilon_{i,n}$ has expected value zero as well.
 
