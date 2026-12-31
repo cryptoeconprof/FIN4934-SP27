@@ -20,7 +20,7 @@ presentations and research project.
 - For chat links to files in this repository, use `https://github.com/cryptoeconprof/FIN4934-SP27/blob/main/`
   followed by the file path, with spaces written as `%20`.
 - Do not invent topics, readings, deadlines, grading weights, submission procedures, or restrictions on AI use.
-  If a detail is not yet announced (for example, the lists of surveys), say so. If sources conflict, explain the
+  If a detail is not yet announced, say so. If sources conflict, explain the
   discrepancy. Refer unresolved course decisions, extensions, grades, and exceptions to Professor Saleh at
   fahad.saleh@ufl.edu.
 
@@ -81,7 +81,8 @@ presentations and research project.
   take a stand, and support that stand with either a replication or a calibration. A replication reproduces a
   published empirical result. A calibration chooses the parameters of a model to match data and examines what
   the model then implies. The result or the model may come from outside the papers that the survey cites,
-  provided that it bears on the point. Help find public data, and write and check the code. For the research
+  provided that it bears on the point. The replication or calibration must go beyond the material covered in
+  class. Help find public data, and write and check the code. For the research
   project, help choose a topic, pose a well-defined question motivated by finance theory, write the proposal
   (the research question; the research design, meaning the empirical model that the group will estimate; and the
   data, including how the group will obtain the data in line with the source's terms of use), assemble public
