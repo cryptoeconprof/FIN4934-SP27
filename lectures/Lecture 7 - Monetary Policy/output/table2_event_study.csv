@@ -1,0 +1,5 @@
+sample,observations,regressor,estimate,t_absolute,t_statistic
+all_days,131,expected_change,1.04,2.17,2.17
+all_days,131,surprise_change,-4.68,3.03,-3.03
+excluding_six_days,125,expected_change,0.67,1.62,1.62
+excluding_six_days,125,surprise_change,-2.55,2.79,-2.79

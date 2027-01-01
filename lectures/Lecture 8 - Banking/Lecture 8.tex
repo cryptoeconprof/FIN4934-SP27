@@ -1,0 +1,194 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\graphicspath{{output/}}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\setlength{\parindent}{0pt}
+\clubpenalty=10000
+\setlength{\parskip}{0.6em}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+
+\begin{document}
+
+\begin{center}
+  {\large AI Research Methods in Finance}\\[0.25em]
+  {\large Professor Fahad Saleh}\\[0.25em]
+  \bigskip
+  {\Large\bfseries Lecture 8: Banking}\\[0.35em]
+\end{center}
+
+\vspace{0.5em}
+
+A bank examines a firm before lending to it, which is known as \textit{screening}. Screening allows a bank to tell good firms from bad ones better than other investors can. Diamond (1991) argues that banks can add value in this way, because a good firm can then borrow more cheaply from a bank than by issuing a bond. Consistent with banks screening firms, James (1987) finds that stock prices rise on average when firms announce bank loans but not when firms announce bonds. Bernanke (1983) argues that, by reducing screening, bank failures raise the cost of credit and lower output.
+
+\section{What Makes Banks Special}\label{sec:special}
+
+A bank can add value by screening the firms that apply for its loans. Screening gives the bank \textit{private information} about a firm, that is, information that other investors do not have. The investors in a bond typically do not screen the firm that issues it. The reason, Diamond (1991) argues, is that it is more efficient for one bank to collect private information about a firm than for each investor in a bond to do so. If no one screens the firms, as is typical with a bond, lenders must charge every firm for the losses on bad firms. A bank that screens avoids these losses, so a good firm can borrow more cheaply from the bank, as long as screening does not cost too much.
+
+To show when a good firm can borrow more cheaply from a bank than by issuing a bond, we compare the payments that the firm promises on a bank loan and on a bond. We follow a simplified version of Diamond (1991), in which each firm borrows only once. A firm needs to borrow an amount $L$ today for a project that ends in one year. For simplicity, the risk-free rate is zero and investors, including banks, do not require a risk premium, so a lender lends $L$ today if the lender expects to receive $L$ in one year. Some firms are good and others are bad. Each firm knows whether it is good or bad, but lenders do not, which is known as \textit{asymmetric information}. A good firm has a safe project, which pays $X > L$ with certainty. A bad firm has a risky project, which pays $Y > X$ with probability $\pi$ and nothing otherwise. The risky project has a negative net present value, $\pi \, Y < L$, so no lender would knowingly lend to a bad firm. A bad firm nevertheless gains from borrowing, because the shareholders of the firm have limited liability: the shareholders keep what remains of $Y$ after repaying the lenders if the project succeeds, and the lenders bear the loss if the project fails.
+
+We begin with the bond. Let $q$, with $0 < q < 1$, denote the fraction of firms that are good, and let $D_{\mathrm{bond}}$ denote the face value of the bond, which is the payment that a firm promises to investors. We consider the case $D_{\mathrm{bond}} \leq X$, in which a good firm can always make this payment. A bad firm makes the payment with probability $\pi$. Investors are therefore repaid with probability $q + (1-q) \, \pi$. We assume that investors compete with one another to buy the bond, so that investors expect to receive no more than the $L$ that they lend,
+\begin{equation}\label{eq:bond}
+  \left[ q + (1-q) \, \pi \right] D_{\mathrm{bond}} = L .
+\end{equation}
+Solving Equation~\eqref{eq:bond} for the promised payment gives
+\begin{equation}\label{eq:payment}
+  D_{\mathrm{bond}} = \frac{L}{q + (1-q) \, \pi} > L .
+\end{equation}
+A good firm always repays, but pays more than it borrows because investors cannot tell a good firm from a bad one.
+
+We next consider the bank loan. Before a bank decides whether to lend to a firm, the bank spends an amount $c$ on screening the firm and finds out whether the firm is good or bad. The bank then lends only to a good firm. A bad firm that applies is turned away but loses nothing, so we assume that every firm applies. The bank pays $c$ for every firm that applies, even when no loan follows.
+
+Let $D_{\mathrm{loan}}$ denote the payment that a firm promises on the bank loan. We again consider the case $D_{\mathrm{loan}} \leq X$. With probability $q$, a firm that applies is good, and the bank lends $L$ and receives $D_{\mathrm{loan}}$. With probability $1-q$, the firm is bad, and the bank does not lend. We assume that banks compete with one another as well, so that what a bank expects to gain on its loans only covers the cost of screening,
+\begin{equation}\label{eq:loan}
+  q \left( D_{\mathrm{loan}} - L \right) = c .
+\end{equation}
+Solving Equation~\eqref{eq:loan} for the promised payment gives
+\begin{equation}\label{eq:loanpayment}
+  D_{\mathrm{loan}} = L + \frac{c}{q} .
+\end{equation}
+A bank screens $1/q$ firms on average to find one good firm, so a good firm pays the cost of screening $1/q$ firms in addition to the amount $L$ that it borrows.
+
+The loan is cheaper than the bond when $D_{\mathrm{loan}} < D_{\mathrm{bond}}$, that is, when
+\[
+  L + \frac{c}{q} < \frac{L}{q + (1-q) \, \pi} .
+\]
+Subtracting $L$ from both sides gives
+
+{\Large
+\setlength{\fboxrule}{0.8pt}%
+\setlength{\fboxsep}{12pt}%
+\begin{equation}\label{eq:choice}
+  \boxed{\;\frac{c}{q} < \frac{(1-q) \, (1-\pi)}{q + (1-q) \, \pi} \; L\;}
+\end{equation}
+}
+
+The left side is the cost of screening that a good firm pays on a bank loan. The right side is the additional amount that a good firm pays on a bond because investors cannot tell a good firm from a bad one. If Equation~\eqref{eq:choice} holds, good firms borrow from a bank, and the bank adds value for the good firms because a loan is cheaper than a bond.
+
+Figure~\ref{fig:choice} compares the payment on the bond with the payment on the bank loan at each value of $q$. When $q$ is close to one, few firms are bad, so the additional amount that a good firm pays on a bond is close to zero, and the bond is cheaper. When $q$ is lower, more firms are bad, the additional amount on the bond is larger in the figure than the cost of screening that a good firm pays on a bank loan, and the loan is cheaper. When $q$ is lower still, a bank screens many firms to find one good firm, so the cost of screening that a good firm pays is very large, and the bond is again cheaper in the figure. When $q$ is close to zero, both payments are above $X$, so a good firm can afford neither, and neither the bond nor the loan is possible. In the figure, a bank therefore adds value when enough firms are bad for screening to matter and enough firms are good for screening not to cost too much.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.80\textwidth]{loan_or_bond.pdf}
+  \caption{The payment that a firm promises on a bond, from Equation~\eqref{eq:payment}, and on a bank loan, from Equation~\eqref{eq:loanpayment}, against the fraction $q$ of good firms, for one choice of $L$, $X$, $c$, and $\pi$. Each curve stops at $X$, the most that a good firm can pay. The dotted vertical lines mark the values of $q$ at which $D_{\mathrm{loan}} = D_{\mathrm{bond}}$.}
+  \label{fig:choice}
+\end{figure}
+
+\section{The Information in Bank Loans}\label{sec:information}
+
+If banks screen firms as in Section~\ref{sec:special}, a bank lends to a firm only if screening shows that the firm is good. A bank loan is therefore positive information about the firm, and the stock price of the firm should rise when the loan is announced. A bond should have no such effect, because the investors in a bond typically do not screen the firm that issues it. James (1987) compares how stock prices respond to announcements of bank loans and of bonds, and finds that stock prices rise on average for bank loans but not for bonds.
+
+James (1987) uses an \textit{event study}, which measures how stock prices respond to an announcement. The study uses announcements of bank loans and bonds that the \textit{Wall Street Journal} reported from 1974 to 1983 for firms listed on U.S.\ stock exchanges. We call the day of the report the \textit{announcement day}. The return on a stock around the announcement day does not reflect only the announcement, because part of the return on a stock is due to market risk, as Lecture 2 explains. James (1987) therefore removes the part of the return that is due to market risk. To measure this part, he estimates the regression
+\begin{equation}\label{eq:market}
+  r_{i,n} = \alpha_i + \beta_i \, r_{m,n} + \varepsilon_{i,n}
+\end{equation}
+by OLS for each stock $i$, using days $n$ that are not close to the announcement day. Here $r_{i,n}$ is the return on the stock and $r_{m,n}$ is the return on the market. This regression is known as the \textit{market model}.
+
+For the days around the announcement day, the part of the return that is due to market risk is $\hat{\beta}_i \, r_{m,n}$, where $\hat{\alpha}_i$ and $\hat{\beta}_i$ are the OLS estimates of the intercept and the slope. The \textit{abnormal return} is what remains of the return after this part and the estimated intercept are removed,
+\begin{equation}\label{eq:abnormal}
+  A_{i,n} = r_{i,n} - \hat{\alpha}_i - \hat{\beta}_i \, r_{m,n} .
+\end{equation}
+Investors may learn of a loan or a bond on the day before the report, so James (1987) adds the abnormal returns of that day and of the announcement day. This sum is known as the \textit{cumulative abnormal return}. Table~\ref{tab:loans} reports the average cumulative abnormal return for bank loans and for bonds.
+
+\begin{table}[H]
+  \centering
+  \caption{Average cumulative abnormal returns around announcements of bank loans and bonds, in percent, from James (1987), 1974 to 1983. The market model for each stock is estimated on the days from 120 trading days before to 120 trading days after the announcement day, except the 41 trading days centered on the announcement day.}
+  \label{tab:loans}
+  \vspace{0.5em}
+  \begin{tabular}{lccc}
+  \toprule
+   & Average & $t$-statistic & Number of announcements \\
+  \midrule
+  Bank loans & $1.93$ & $3.96$ & 80 \\
+  Bonds & $-0.11$ & $-0.40$ & 90 \\
+  \bottomrule
+  \end{tabular}
+\end{table}
+
+The average for bank loans is 1.93\%, with a $t$-statistic of 3.96. The $t$-statistic is above 1.96, so the hypothesis that the true average is zero is rejected. The average for bonds is $-0.11\%$, and the same hypothesis is not rejected. In the sample of James (1987), the average cumulative abnormal return is thus positive for bank loans but not for bonds, which is consistent with banks screening firms.
+
+Later studies repeat the event study of James (1987) with larger and more recent samples. Maskara and Mullineaux (2011) examine the announcements in a random sample of bank loans from 1987 to 2004, and find an average abnormal return that is not statistically different from zero. Ho, Liu, and Wang (2025) examine more than 10,000 announcements of bank loans from 1994 to 2018, and find an average cumulative abnormal return that is positive and statistically different from zero. The evidence from later samples is therefore mixed.
+
+\section{Bank Failures and Output}\label{sec:failures}
+
+If banks add value by screening firms, output should fall when banks fail. Bernanke (1983) argues that this happened in the Great Depression, when many U.S.\ banks failed. In his argument, banks have private information about borrowers and expertise in screening them, and other lenders cannot quickly replace the banks that fail, so credit becomes more costly. Section~\ref{sec:special} shows why credit becomes more costly for a good firm. Suppose that good firms borrow from banks because the loan is cheaper, and that these banks fail. Good and bad firms then both issue bonds, so a good firm promises to pay $D_{\mathrm{bond}}$, which is more than $D_{\mathrm{loan}}$ by Equation~\eqref{eq:choice}. Bernanke (1983) argues that the higher cost of credit in turn leads households and small firms, which depend most on banks, to borrow and spend less, so output falls.
+
+Figure~\ref{fig:failures} examines whether output fell as banks failed in the Great Depression. We measure bank failures in a month by the deposits of the banks that failed in that month. The deposits of the failed banks are \textit{at 1926 prices}, that is, adjusted for changes in prices relative to 1926. We measure output by \textit{industrial production}, which is mainly the output of the country's factories and mines. Output was already falling when bank failures first rose sharply in November 1930, and output fell further as more banks failed. By February 1933, output was approximately one half of its level in July 1929. Figure~\ref{fig:failures} is thus consistent with the argument that bank failures lower output.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.54\textwidth]{failures_and_output.pdf}
+  \vspace{-1em}
+  \caption{Bank failures and output, July 1929 to February 1933. The upper panel shows the deposits of the banks that failed in each month, at 1926 prices. The lower panel shows industrial production. The data are from FRED.}
+  \label{fig:failures}
+\end{figure}
+
+Figure~\ref{fig:failures} does not show, however, that output fell because the failed banks no longer screened firms. Bank failures can also lower output by lowering the money supply. The money supply consists mainly of deposits, and depositors lose access to their deposits when a bank fails, so the money supply falls when banks fail. A lower money supply can reduce spending, and therefore output, even if banks do not screen firms. A regression of the growth of output on bank failures alone does not separate these two explanations. If the level of output depends on bank failures in the same month and in the month before, the growth of output depends on the changes in bank failures in those two months, so this regression is
+\begin{equation}\label{eq:simple}
+  y_n = \gamma_1 \, \Delta B_n + \gamma_2 \, \Delta B_{n-1} + u_n .
+\end{equation}
+Here $y_n$ is the growth of industrial production in month $n$, in percent, minus its average from 1919 to 1941. The variable $B_n$ is the total deposits of the banks that failed in month $n$, in hundreds of millions of dollars at 1926 prices, and $\Delta B_n = B_n - B_{n-1}$ is its change. The error $u_n$ collects every other influence on the growth of output, including the growth of the money supply. When bank failures rise, the money supply falls by more than in the month before, which lowers $u_n$. The change in bank failures can then be negatively correlated with the error, so the OLS estimates of $\gamma_1$ and $\gamma_2$ can be negative even if the loss of screening has no effect on output.
+
+To take the effect of the growth of the money supply on output out of the error, Bernanke (1983) includes a \textit{control variable} for this growth in the regression. The control variable does not contain all of the growth, however, because Bernanke (1983) follows the theory of Lucas (1972), in which a fall in the money supply reduces output only if people do not anticipate the fall. If people anticipate the fall, each producer knows that the fall lowers all prices in the same proportion, both the price that the producer charges and the prices that the producer pays, so the producer has no reason to produce less. If people do not anticipate the fall, each producer sees a lower price for the producer's own goods but does not yet see the prices of other goods. The lower price may then reflect lower demand for the producer's goods in particular, so the producer produces less. Bernanke (1983) therefore uses only the \textit{unanticipated growth} of the money supply as the control variable.
+
+{\predisplaypenalty=0 % layout: the page may end above this equation
+People anticipate the growth of the money supply from what they already know, such as the recent growth of the money supply, of the prices of goods, and of output. To measure the unanticipated growth, Bernanke (1983) first regresses the growth of the money supply on these data from the previous four months,
+\begin{equation}\label{eq:money}
+  g_n = a_0 + \sum_{k=1}^{4} \left( a_k \, g_{n-k} + b_k \, p_{n-k} + d_k \, y_{n-k} \right) + m_n .
+\end{equation}
+}%
+\setlength{\parskip}{0.8em}%
+Here $g_n$ is the growth of the money supply and $p_n$ is the growth of the prices of goods in month $n$, both in percent. The parameters of the regression are $a_0$, $a_k$, $b_k$, and $d_k$, and the error is $m_n$. The fitted value of this regression is the growth of the money supply that past data predict, so the fitted value measures the growth that people anticipate. The residual, $\hat{m}_n$, is the part of the growth that past data do not predict, so the residual measures the unanticipated growth.
+
+{\addtolength{\abovedisplayskip}{5pt}\addtolength{\belowdisplayskip}{5pt}
+In a second step, Bernanke (1983) includes the residual in the regression of the growth of output,
+\begin{equation}\label{eq:output}
+  y_n = \gamma_1 \, \Delta B_n + \gamma_2 \, \Delta B_{n-1} + \underbrace{\sum_{k=0}^{3} \phi_k \, \hat{m}_{n-k}}_{\substack{\text{unanticipated growth} \\ \text{of the money supply}}} + \underbrace{\delta_0 \, \Delta F_n + \delta_1 \, \Delta F_{n-1} + \sum_{k=1}^{2} \rho_k \, y_{n-k}}_{\text{other control variables}} + \, \varepsilon_n .
+\end{equation}
+}%
+The residuals of the three previous months are included because an unanticipated change in the money supply can affect output with a delay. The other control variables measure two further influences on output. The variable $F_n$ is the total debts of the firms that failed in month $n$, at 1926 prices, and its changes, $\Delta F_n = F_n - F_{n-1}$ and $\Delta F_{n-1}$, are included because the failures of firms can themselves lower output. The past growth of output, $y_{n-1}$ and $y_{n-2}$, is included because adjusting production is costly, so the growth of output in one month is related to its growth in the months before. The parameters of the control variables are $\phi_k$, $\delta_0$, $\delta_1$, and $\rho_k$, and the error $\varepsilon_n$ collects every remaining influence on the growth of output.
+
+The parameters of interest are $\gamma_1$ and $\gamma_2$, which measure how much the growth of output differs when the deposits of failed banks rise in the same month and in the month before, respectively, with the control variables held fixed. Bernanke (1983) expects both parameters to be negative, because in his argument bank failures make credit more costly and thereby lower output.
+
+We estimate Equations~\eqref{eq:money} and~\eqref{eq:output} by OLS with monthly data that extend beyond the Great Depression, the first from June 1919 and the second from March 1921, both to December 1941. Table~\ref{tab:output} reports our estimates next to those of Bernanke (1983).
+
+Our estimate of $\gamma_1$ is $-1.01$, with a $t$-statistic of $-3.95$, so the hypothesis that $\gamma_1$ is zero is rejected. Our estimate of $\gamma_2$ is $-0.50$, with a $t$-statistic of $-1.45$, so the hypothesis that $\gamma_2$ is zero is not rejected. The estimates of Bernanke (1983) lead to the same two conclusions. Our estimates nevertheless differ from his in size, mainly because our data on industrial production differ from his data. When the industrial production data that he reports for July 1929 to March 1933 replace our data for those months, our estimates of $\gamma_1$ and $\gamma_2$ are $-0.86$ and $-0.42$, which are close to his.
+
+By our estimate of $\gamma_1$, an increase of \$100 million in the deposits of failed banks, at 1926 prices, is associated with growth in industrial production that is lower by approximately one percentage point in the same month. In these data, output grows more slowly when bank failures rise, even when the unanticipated growth of the money supply is held fixed. Bernanke (1983) interprets his estimates as tentative evidence that bank failures lowered output by making credit more costly, and not only by lowering the money supply.
+
+\setlength{\parskip}{0.6em}
+\begin{table}[H]
+  \centering
+  \caption{OLS estimates of $\gamma_1$ and $\gamma_2$ in Equation~\eqref{eq:output}, March 1921 to December 1941, and those of Bernanke (1983) for the same regression. Growth is in percent per month, and deposits are in hundreds of millions of dollars at 1926 prices. The deposits of the banks that failed in March 1933 are counted at 15\% of their value, as in Bernanke (1983). For 1937 to 1941, the data on the deposits of failed banks are yearly totals, which we spread evenly over the months. The $t$-statistics of our estimates use the heteroskedasticity-robust standard errors of Lecture 2. The data are from FRED and, for the deposits of failed banks from March 1933 onward, from the Federal Reserve.}
+  \label{tab:output}
+  \vspace{0.5em}
+  \small
+  \input{output/table2_bank_failures.tex}
+\end{table}
+
+The estimates in Table~\ref{tab:output} measure the effect of bank failures on output if the orthogonality condition of Lecture 1 holds, which requires every explanatory variable in Equation~\eqref{eq:output}, including the changes in bank failures, to be uncorrelated with the error. One reason why this condition may fail is that a fall in output can itself lead banks to fail, because borrowers are then less able to repay their loans. If so, when the error in a month is low, output falls and bank failures rise in the same month, so the estimate of $\gamma_1$ can be negative even if bank failures have no effect on output. Peek and Rosengren (2000) address this concern by studying, in place of bank failures, a fall in bank lending that resulted in part from problems outside the United States. In the early 1990s, Japanese banks cut their lending in the United States after stock and property prices fell in Japan. The authors use only the part of this cut that resulted from the problems in Japan, and treat this part as uncorrelated with the other influences on the U.S.\ economy. They find that this part of the cut lowered construction in the U.S.\ states where Japanese banks made a large share of commercial real estate loans, and conclude that a fall in bank lending can lower economic activity.
+
+\section*{References}
+
+{\small
+\begin{description}[leftmargin=1.2em,labelindent=0pt,itemsep=0pt,parsep=0pt,font=\normalfont]
+  \item Bernanke, Ben S. (1983). ``Nonmonetary Effects of the Financial Crisis in the Propagation of the Great Depression.'' \textit{American Economic Review} 73(3): 257--276.
+  \item Diamond, Douglas W. (1991). ``Monitoring and Reputation: The Choice between Bank Loans and Directly Placed Debt.'' \textit{Journal of Political Economy} 99(4): 689--721.
+  \item Ho, Steven Wei, Clark Liu, and Shujing Wang (2025). ``Bank Loan Announcement Effects: Evidence from a Comprehensive 8-K Sample.'' \textit{Journal of Financial and Quantitative Analysis} 60(2): 771--809.
+  \item James, Christopher (1987). ``Some Evidence on the Uniqueness of Bank Loans.'' \textit{Journal of Financial Economics} 19(2): 217--235.
+  \item Lucas, Robert E., Jr. (1972). ``Expectations and the Neutrality of Money.'' \textit{Journal of Economic Theory} 4(2): 103--124.
+  \item Maskara, Pankaj K., and Donald J. Mullineaux (2011). ``Information Asymmetry and Self-Selection Bias in Bank Loan Announcement Studies.'' \textit{Journal of Financial Economics} 101(3): 684--694.
+  \item Peek, Joe, and Eric S. Rosengren (2000). ``Collateral Damage: Effects of the Japanese Bank Crisis on Real Activity in the United States.'' \textit{American Economic Review} 90(1): 30--45.
+\end{description}
+}
+
+\end{document}

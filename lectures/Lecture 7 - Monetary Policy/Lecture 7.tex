@@ -1,0 +1,146 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\graphicspath{{output/}}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em}
+\setlength{\belowcaptionskip}{6pt}
+\widowpenalty=10000
+\clubpenalty=10000
+
+\begin{document}
+
+\begin{center}
+  {\large AI Research Methods in Finance}\\[0.25em]
+  {\large Professor Fahad Saleh}\\[0.25em]
+  \bigskip
+  {\Large\bfseries Lecture 7: Monetary Policy}\\[0.35em]
+\end{center}
+
+\vspace{0.5em}
+
+The Federal Reserve, commonly called the Fed, conducts \textit{monetary policy} in the United States, mainly by setting a target for a short-term interest rate. An increase in this interest rate raises the opportunity cost of holding stocks, because investors could earn more on a risk-free investment instead. Investors are then willing to pay less for stocks, so stock prices can fall. A regression of stock returns on changes in the interest rate does not isolate this effect, because bad news about the economy lowers stock prices and also tends to lead the Fed to lower the interest rate. Bernanke and Kuttner (2005) therefore use the part of each change that investors did not anticipate, treat this part as unrelated to the other influences on stock prices, and find that an unanticipated increase in the interest rate lowers stock prices.
+
+\section{Interest Rates and Stock Prices}\label{sec:prices}
+
+An increase in the interest rate can lower stock prices. An investor who holds a stock gives up the return on a risk-free investment. This forgone return is the opportunity cost of holding the stock. An increase in the interest rate raises this opportunity cost, so investors require a higher return on stocks. The price of a stock is the value today of the dividends that the stock will pay, and these dividends are worth less today when investors require a higher return. The price of the stock therefore falls. To show this, we write the price of stocks as a function of the risk-free rate and then consider an increase in that rate.
+
+The Fed affects the risk-free rate by setting a target for the \textit{federal funds rate}, the interest rate at which banks lend to one another overnight. Other short-term interest rates move with the federal funds rate (Bernanke and Gertler, 1995). One of these rates is the return on a Treasury bill, which Lecture 2 uses as the risk-free rate. In this lecture, the interest rate refers to the federal funds rate and to these other short-term rates.
+
+We begin with the value today of a single dividend of the market, the portfolio of all U.S.\ stocks. Let $D_{t+s}$ denote the dividend that the market pays $s$ years after date $t$, and let $\mathbb{E}_t[D_{t+s}]$ denote its expected value given what investors know at date $t$. To value this dividend, we need the return that investors require to hold the market. By Lecture 2, this return is the expected return on the market, $r_f + \lambda$ per year, where $r_f$ is the risk-free rate and $\lambda$ is the market risk premium. For simplicity, we suppose that both are the same in every year. An investment of $\mathbb{E}_t[D_{t+s}] / (1 + r_f + \lambda)^s$ that earns $r_f + \lambda$ per year for $s$ years grows to $\mathbb{E}_t[D_{t+s}]$. The amount invested is therefore the value at date $t$ of the dividend, known as the \textit{present value} of the dividend. The price of the market, $P_t$, is the sum of the present values of all of its future dividends,
+\begin{equation}\label{eq:pv}
+  P_t = \sum_{s=1}^{\infty} \frac{\mathbb{E}_t\left[D_{t+s}\right]}{(1 + r_f + \lambda)^s} .
+\end{equation}
+An increase in the risk-free rate raises the denominator of every term in Equation~\eqref{eq:pv}, so every dividend is worth less today. Holding expected dividends and the risk premium fixed, the partial derivative of $P_t$ in Equation~\eqref{eq:pv} with respect to $r_f$ is
+
+{\Large
+\predisplaypenalty=0
+\setlength{\fboxrule}{0.8pt}%
+\setlength{\fboxsep}{12pt}%
+\begin{equation}\label{eq:partial}
+  \boxed{\;\frac{\partial P_t}{\partial r_f} = - \sum_{s=1}^{\infty} \frac{s \, \mathbb{E}_t\left[D_{t+s}\right]}{(1 + r_f + \lambda)^{s+1}} < 0\;}
+\end{equation}
+}
+
+The partial derivative is negative because expected dividends are positive. An increase in the interest rate thus lowers stock prices even if investors expect the same dividends and require the same risk premium.
+
+An increase in the interest rate can also change expected dividends and the risk premium. For expected dividends, Bernanke and Gertler (1995) argue that a higher interest rate lowers the profits of firms, because firms pay more interest and their customers spend less. Lower profits can leave firms with less to pay out, so expected dividends fall, and by Equation~\eqref{eq:pv} the price of the market falls. For the risk premium, Drechsler, Savov, and Schnabl (2018) argue that a higher interest rate makes it more costly for banks to borrow in order to hold risky assets, so banks hold fewer risky assets, and other investors, who are more averse to risk than banks, require a higher risk premium to hold these assets instead. Stocks are risky assets, so the market risk premium rises, and by Equation~\eqref{eq:pv} the price of the market falls.
+
+\section{Interest Rates and Stock Returns in the Data}\label{sec:history}
+
+We now ask whether stock prices fall in the data when the interest rate rises. When stock prices fall, the return on the market is low, so we estimate a regression of the market's return on the change in the interest rate. Let $i_n$ denote the interest rate at the end of month $n$ on a Treasury bill due in one month, in percent per year, and let $\Delta i_n = i_n - i_{n-1}$ denote the change in this interest rate during month $n$, in percentage points. Let $r_{m,n}$ denote the market's return in month $n$, in percent. The regression is
+\begin{equation}\label{eq:raw}
+  r_{m,n} = \gamma_0 + \gamma_1 \, \Delta i_n + \varepsilon_n .
+\end{equation}
+The slope $\gamma_1$ is the effect on the market's return of an increase of one percentage point in the interest rate. By Section~\ref{sec:prices}, we expect $\gamma_1$ to be negative. The error $\varepsilon_n$ collects every other influence on the market's return in month $n$. We estimate the regression by OLS with data from Kenneth French's public data library for the 858 months from July 1954 to December 2025. Table~\ref{tab:raw} reports the estimate of $\gamma_1$.
+
+\begin{table}[H]
+  \centering
+  \caption{OLS estimate of $\gamma_1$ in Equation~\eqref{eq:raw}, July 1954 to December 2025. The interest rate at the end of month $n$ is the return on a one-month Treasury bill over month $n+1$, multiplied by 365 and divided by the number of days in that month. The $t$-statistic is computed as in Lecture 2.}
+  \label{tab:raw}
+  \input{output/table1_returns_and_rates.tex}
+\end{table}
+
+The estimate of $\gamma_1$ is $-0.09$, with a $t$-statistic of $-0.27$. The absolute value of the $t$-statistic is below 1.96, so the hypothesis $\gamma_1 = 0$ is not rejected. The regression thus provides no evidence of a relation between changes in the interest rate and stock returns.
+
+This result does not show that the interest rate has no effect on stock prices, because the Fed changes the interest rate in response to news that also affects stock prices. This response matters because, by Lecture 1, OLS is consistent for $\gamma_1$ only if the orthogonality condition holds, that is, only if the error is uncorrelated with the explanatory variable, $\mathrm{Cov}(\Delta i_n, \varepsilon_n) = 0$. The error contains the news about the economy that arrives in month $n$. When the news is bad, investors expect lower dividends and stock prices fall, so $\varepsilon_n$ is low. The Fed tends to respond to the same news by lowering its target (Romer and Romer, 2004), so $\Delta i_n$ is low as well. The opposite holds when the news is good. The error and the change in the interest rate therefore move together,
+\begin{equation}\label{eq:cov}
+  \mathrm{Cov}(\Delta i_n, \varepsilon_n) > 0 .
+\end{equation}
+By Lecture 1, the OLS estimate $\hat{\gamma}_1$ converges not to $\gamma_1$ but to
+\begin{equation}\label{eq:bias}
+  \gamma_1 + \frac{\mathrm{Cov}(\Delta i_n, \varepsilon_n)}{\mathrm{Var}(\Delta i_n)} > \gamma_1 .
+\end{equation}
+If $\gamma_1$ is negative, OLS converges to a value that is closer to zero than $\gamma_1$, or even positive. The regression can therefore find no relation even if an increase in the interest rate lowers stock prices.
+
+\section{The Causal Effect of the Interest Rate on Stock Prices}\label{sec:surprise}
+
+To estimate the causal effect of the interest rate on stock prices, we need changes in the interest rate that are uncorrelated with the error, that is, with the other influences on the market's return. Bernanke and Kuttner (2005) treat the part of each change that investors did not anticipate as uncorrelated with the error, and therefore interpret the effect of this part on stock prices as the causal effect of the interest rate.
+
+To estimate this effect, Bernanke and Kuttner (2005) use the market's return on the day of the Fed's decision on its target. Most of the news to which the Fed responds is then not part of the error, because the news usually arrives before that day. Stock prices respond to the news when the news arrives, and investors also use the news to anticipate the decision, so stock prices respond to the anticipated part of the change in the target before the day of the decision as well. The market's return on the day of the decision should therefore reflect the unanticipated part of the change in the target, and not the earlier news or the anticipated part.
+
+To measure what investors anticipate, Bernanke and Kuttner (2005) use \textit{federal funds futures}, which are contracts on the average federal funds rate over a month. Investors trade these contracts every day at a rate known as the \textit{futures rate}. One side of a contract gains if the average federal funds rate turns out to be higher than the futures rate at which the contract was traded, and the other side gains if the average turns out to be lower. If investors expected an average higher than the current futures rate, they would all choose the first side, and the futures rate would rise until it equaled the average that investors expect. Likewise, the futures rate would fall if investors expected a lower average. The futures rate at the end of the day before a decision therefore measures the average federal funds rate that investors expect for the month of the decision, given what they know before the decision.
+
+The change in the futures rate on the day of the decision reflects the unanticipated part of the change in the target. If the decision is what investors anticipated, investors expect the same average as before, and the futures rate does not change. If the decision is not what investors anticipated, the average that investors expect changes, and so does the futures rate.
+
+The change in the futures rate is, however, smaller in size than the unanticipated part of the change in the target. The reason is that the federal funds rate, which stays close to the target, reflects the new target only on the days that remain in the month, whereas the futures rate measures an average over the whole month. Suppose that the decision is made on day $d$ of a month with $M$ days. Let $h_{d-1}$ and $h_d$ denote the futures rate at the end of day $d-1$ and at the end of day $d$, and let $\Delta f^u$ denote the unanticipated part of the change in the target. The unanticipated part affects $M-d$ of the $M$ days, so the futures rate changes by
+\begin{equation}\label{eq:futures}
+  h_d - h_{d-1} = \frac{M-d}{M} \, \Delta f^u .
+\end{equation}
+Solving Equation~\eqref{eq:futures} for the unanticipated part gives
+\begin{equation}\label{eq:unanticipated}
+  \Delta f^u = \frac{M}{M-d} \, \left( h_d - h_{d-1} \right) .
+\end{equation}
+The anticipated part, $\Delta f^a$, is the change in the target, $\Delta f$, minus the unanticipated part,
+\begin{equation}\label{eq:anticipated}
+  \Delta f^a = \Delta f - \Delta f^u .
+\end{equation}
+For example, suppose that the Fed lowers its target by 0.50 percentage points on day 15 of a month with 30 days, and that the futures rate falls by 0.20 percentage points on that day. The unanticipated part is $\Delta f^u = (30/15) \times (-0.20) = -0.40$, and the anticipated part is $\Delta f^a = -0.50 - (-0.40) = -0.10$.
+
+Bernanke and Kuttner (2005) then estimate the regression
+\begin{equation}\label{eq:event}
+  r_{m,j} = \delta_0 + \delta_u \, \Delta f^u_j + \delta_a \, \Delta f^a_j + \eta_j .
+\end{equation}
+\looseness=-1 Here $r_{m,j}$ is the market's return, in percent, on the day of the $j$th decision, and the error $\eta_j$ collects every other influence on this return. The slope $\delta_u$ is the effect on the market's return of an unanticipated increase of one percentage point in the interest rate, and the slope $\delta_a$ is the effect of an anticipated increase of one percentage point. The regression includes both parts so that the estimates show separately how stock prices respond to each part on the day of the decision. By Lecture 1, OLS is consistent for $\delta_u$ and $\delta_a$ if both parts are uncorrelated with the error,
+\begin{equation}\label{eq:uncorrelated}
+  \mathrm{Cov}(\Delta f^u_j, \eta_j) = 0 \qquad \text{and} \qquad \mathrm{Cov}(\Delta f^a_j, \eta_j) = 0 .
+\end{equation}
+The news to which the Fed responds does not cause either part to be correlated with the error if stock prices respond fully to the news before the day of the decision, because the news is then not in the error. Bernanke and Kuttner (2005) use a sample of 131 days from June 1989 to December 2002 on which the Fed changed its target or on which its policy committee, the Federal Open Market Committee, met. The sample excludes September 17, 2001, the first day of trading after the terrorist attacks of September 11, because the Fed lowered its target and stock prices fell on that day in response to the same news. Table~\ref{tab:event} reports the OLS estimates of $\delta_u$ and $\delta_a$.
+
+\begin{table}[t]
+  \centering
+  \caption{OLS estimates of $\delta_u$ and $\delta_a$ in Equation~\eqref{eq:event} from Bernanke and Kuttner (2005), for 131 days from June 1989 to December 2002. The unanticipated part is calculated from Equation~\eqref{eq:unanticipated}, which Bernanke and Kuttner (2005) adjust for decisions on the first day or the last three days of a month. The last two columns exclude six \textit{outliers}, which are days that have an unusually large influence on the estimates.}
+  \label{tab:event}
+  \input{output/table2_event_study.tex}
+\end{table}
+
+The estimate of $\delta_u$ is $-4.68$, with a $t$-statistic of $-3.03$, so the hypothesis $\delta_u = 0$ is rejected. By this estimate, an unanticipated increase of 0.25 percentage points in the interest rate lowers the market's return on the day of the decision by $0.25 \times 4.68$, or approximately 1.2 percentage points. Without the outliers, the estimate is $-2.55$, the hypothesis is again rejected, and the same increase lowers the market's return by approximately 0.6 percentage points. The hypothesis $\delta_a = 0$ is rejected with all 131 days but is not rejected when the outliers are excluded, and Bernanke and Kuttner (2005) conclude that stock prices respond little, if at all, to the anticipated part on the day of the decision. If both parts are uncorrelated with the error, as Bernanke and Kuttner (2005) assume, the estimates of $\delta_u$ measure the causal effect of the interest rate and show that an increase in the interest rate causes stock prices to fall.
+
+\section{Is the Unanticipated Part Uncorrelated with the Error?}\label{sec:information}
+
+Whether the estimates of $\delta_u$ measure the causal effect of the interest rate depends on Equation~\eqref{eq:uncorrelated}, and whether the condition for the unanticipated part holds is debated. One reason why this condition may fail is that the Fed may know something about the economy that investors do not. If the Fed does, an unanticipated increase in the interest rate would tell investors that the economy is stronger than they had thought, because the Fed tends to raise the interest rate when the economy is strong. This good news can raise stock prices on the day of the decision, so the error would be positively correlated with the unanticipated part, and, as in Section~\ref{sec:history}, the estimate of $\delta_u$ would understate how much a higher interest rate lowers stock prices. Nakamura and Steinsson (2018) argue that the Fed's decisions do reveal news about the economy to investors, which would mean that the condition for the unanticipated part fails for this reason. Bauer and Swanson (2023), in contrast, argue that the decisions reveal little or no such news, and that estimates from the day of the decision, such as those in Table~\ref{tab:event}, are reliable.
+
+\section*{References}
+
+{\small
+\begin{description}[leftmargin=1.2em,labelindent=0pt,itemsep=0pt,parsep=0pt,font=\normalfont]
+  \item Bauer, Michael D., and Eric T. Swanson (2023). ``An Alternative Explanation for the \textquoteleft Fed Information Effect.\textquoteright{}'' \textit{American Economic Review} 113(3): 664--700.
+  \item Bernanke, Ben S., and Mark Gertler (1995). ``Inside the Black Box: The Credit Channel of Monetary Policy Transmission.'' \textit{Journal of Economic Perspectives} 9(4): 27--48.
+  \item Bernanke, Ben S., and Kenneth N. Kuttner (2005). ``What Explains the Stock Market's Reaction to Federal Reserve Policy?'' \textit{Journal of Finance} 60(3): 1221--1257.
+  \item Drechsler, Itamar, Alexi Savov, and Philipp Schnabl (2018). ``A Model of Monetary Policy and Risk Premia.'' \textit{Journal of Finance} 73(1): 317--373.
+  \item Nakamura, Emi, and J\'on Steinsson (2018). ``High-Frequency Identification of Monetary Non-Neutrality: The Information Effect.'' \textit{Quarterly Journal of Economics} 133(3): 1283--1330.
+  \item Romer, Christina D., and David H. Romer (2004). ``A New Measure of Monetary Shocks: Derivation and Implications.'' \textit{American Economic Review} 94(4): 1055--1084.
+\end{description}
+}
+
+\end{document}

@@ -1,0 +1,6 @@
+regressor,estimate,t_statistic
+money,0.332,2.92
+banks,-0.869e-4,-4.24
+banks_lag,-0.406e-4,-1.93
+businesses,-0.258e-3,-1.95
+businesses_lag,-0.325e-3,-2.47

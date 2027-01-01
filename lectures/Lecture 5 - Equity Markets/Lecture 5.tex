@@ -1,0 +1,195 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\graphicspath{{output/}}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em}
+\setlength{\emergencystretch}{1em}
+\setlength{\intextsep}{5pt}
+\setlength{\textfloatsep}{12pt}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\textfraction}{0.07}
+
+\begin{document}
+
+\begin{center}
+  {\large AI Research Methods in Finance}\\[0.25em]
+  {\large Professor Fahad Saleh}\\[0.25em]
+  \bigskip
+  {\Large\bfseries Lecture 5: Equity Markets}\\[0.35em]
+\end{center}
+
+\vspace{0.5em}
+
+Black and Scholes (1973) and Merton (1974) show that the equity of a firm, which is the claim that its shareholders hold on the firm, is a call option on the firm's assets. This insight implies that the volatility of a firm's equity is the volatility of the firm's assets, amplified by the firm's \textit{leverage}, which is the extent to which the firm is financed by borrowing. Engle and Siriwardane (2018) build this amplification into a model known as Structural GARCH, in which the volatility of the assets is stochastic, as in Lecture 4. This lecture explains the amplification, presents the model, and estimates it for four large banks. The estimates show that the banks' equity became far more volatile in the financial crisis of 2008 for two reasons: the banks' assets became more volatile, and the banks' leverage rose, which amplified that volatility more strongly than before.
+
+\section{Equity as a Call Option}\label{sec:equity}
+
+A firm's equity is a call option because its shareholders are residual claimants with limited liability. As the firm's \textit{residual claimants}, they receive whatever is left after everyone else has been paid. A firm that has borrowed must first make a fixed payment to its lenders, known as the \textit{debtholders}. The shareholders receive what remains of the firm's assets, which are everything that the firm owns, such as the loans of a bank or the factories of a manufacturer. To make this precise, let $A_t$ denote the value of the firm's assets at date $t$. Suppose that the firm must pay its debtholders $D$, the \textit{face value} of its debt, at date $T$ and that it pays nothing to anyone before then. If the assets are worth more than $D$ at date $T$, the firm makes the payment, and the shareholders keep the remaining $A_T - D$. If the assets are worth less than $D$, the firm \textit{defaults}, which means that it does not repay its debt in full. The debtholders then take all of the assets, and the shareholders receive nothing. The shareholders do not have to make up the shortfall, because they have \textit{limited liability}, which means that they are not personally responsible for what the firm owes. The value of the firm's equity at date $T$ is therefore
+\begin{equation}\label{eq:payoff}
+  E_T =
+  \begin{cases}
+    A_T - D & \text{if } A_T > D , \\
+    0 & \text{if } A_T \leq D .
+  \end{cases}
+\end{equation}
+In effect, the shareholders hold the right, but not the obligation, to keep the firm's assets by paying $D$ at date $T$. Equation~\eqref{eq:payoff} is therefore the payoff of a call option from Lecture 3. The underlying is the firm's assets, the strike is the face value $D$, and the expiration is date $T$.
+
+Because equity is a call option, it can be valued before date $T$. If the volatility of the firm's assets is constant, as the Black-Scholes model assumes, the Black-Scholes formula applies. With $A_t$ as the price of the underlying, $D$ as the strike, and a dividend yield of zero, the value of the firm's equity at date $t$ is
+\begin{equation}\label{eq:equity}
+  E_t = A_t \, N(d_1) - D e^{-r(T-t)} N(d_2) ,
+\end{equation}
+where
+\begin{equation}\label{eq:d}
+  d_1 = \frac{\ln(A_t/D) + \left( r + \sigma_A^2/2 \right) (T-t)}{\sigma_A \sqrt{T-t}} , \qquad d_2 = d_1 - \sigma_A \sqrt{T-t} .
+\end{equation}
+Here $\sigma_A$ is the volatility of the firm's assets per year. The risk-free rate is $r$, and $N(x)$ is the probability that a standard normal random variable is at most $x$. This model of a firm's equity is known as \textit{Merton's model}.
+
+Merton's model implies that the equity of a firm that has borrowed is more volatile than the firm's assets. Intuitively, the payment owed to the debtholders is fixed, so gains and losses on the assets fall mainly on the shareholders, whose stake is smaller than the assets themselves. For example, consider a firm with assets worth \$100 that owes \$50 due soon and is almost certain to repay it. Its equity is worth approximately \$50. If the assets rise in value by \$1, which is a return of 1\%, the equity also rises by approximately \$1, which is a return of approximately 2\%. If the same firm had not borrowed, its equity would be worth \$100, so the same rise would be a return of 1\% on the equity as well.
+
+Two quantities determine how much more volatile the equity is than the assets. The first is the ratio of the value of the assets to the value of the equity, $A_t/E_t$, which is higher when the firm has more leverage. In the example, leverage makes the assets worth twice as much as the equity, so a gain of one dollar is twice as large a percentage of the equity as it is of the assets. The second is the delta of the equity, which is the part of each dollar gained or lost on the assets that falls on the shareholders. By Equation~\eqref{eq:equity}, the delta of the firm's equity is
+\begin{equation}\label{eq:delta}
+  \Delta_t = \frac{\partial E_t}{\partial A_t} = N(d_1) .
+\end{equation}
+Given the return on the assets, the ratio $A_t/E_t$ and delta together determine the return on the equity, and therefore its volatility. Consider a short period that begins at date $t$, and let $r_A$ denote the return on the firm's assets over that period. The value of the assets changes by $A_t \, r_A$ dollars, so by Equation~\eqref{eq:delta} the value of the equity changes by $\Delta_t A_t \, r_A$ dollars. Dividing by $E_t$, the return on the equity over the period, $r_E$, is
+\begin{equation}\label{eq:return-merton}
+  r_E = \frac{\Delta_t A_t \, r_A}{E_t} = \Delta_t \, \frac{A_t}{E_t} \; r_A .
+\end{equation}
+The factor $\Delta_t A_t / E_t$ is known when the period begins. Multiplying a return by a known positive number multiplies its standard deviation by that number, so the volatility of the equity at date $t$, measured per year like $\sigma_A$, is
+
+{\Large
+\setlength{\fboxrule}{0.8pt}%
+\setlength{\fboxsep}{12pt}%
+\begin{equation}\label{eq:lm}
+  \boxed{\;\sigma_{E,t} = LM_t \, \sigma_A , \qquad LM_t = \Delta_t \, \frac{A_t}{E_t}\;}
+\end{equation}
+}
+
+\noindent The volatility of a firm's equity is thus the volatility of its assets, multiplied by the factor $LM_t$, which is called the \textit{leverage multiplier}.
+
+The leverage multiplier depends on the firm's \textit{debt-to-equity ratio}, $D/E_t$, which is a standard measure of leverage. Equations~\eqref{eq:equity} and \eqref{eq:delta} imply $\Delta_t A_t = E_t + D e^{-r(T-t)} N(d_2)$, and dividing both sides by $E_t$ gives
+\begin{equation}\label{eq:lm-de}
+  LM_t = 1 + \frac{D}{E_t} \, e^{-r(T-t)} N(d_2) .
+\end{equation}
+Here $e^{-r(T-t)}$ discounts the debt to date $t$, and $N(d_2)$ is the probability that the Black-Scholes formula assigns to the firm repaying its debt in full. If the firm has not borrowed, the debt-to-equity ratio is zero, so the multiplier is one and the equity is exactly as volatile as the assets. If the firm has borrowed, a positive term is added to one, so the equity is more volatile than the assets.
+
+The leverage multiplier rises with the debt-to-equity ratio, so for the same volatility of the assets, the equity of a firm with more leverage is more volatile. Figure~\ref{fig:lm} shows this by plotting Equation~\eqref{eq:lm-de} against the ratio. For example, when debt equals equity, the factor $e^{-r(T-t)} N(d_2)$ is approximately 0.94, so the multiplier is approximately $1 + 1 \times 0.94 = 1.94$. When debt is ten times equity, the factor is approximately 0.45, because the firm is less likely to repay its debt, and the multiplier is approximately $1 + 10 \times 0.45 = 5.5$.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.52\textwidth]{leverage_multiplier.pdf}
+  \caption{The leverage multiplier, from Equation~\eqref{eq:lm-de}, against the debt-to-equity ratio. The debt is due in two years, the volatility of the assets is 17.5\%, and the risk-free rate is 3\%, as in Figure 1 of Engle and Siriwardane (2018). At each ratio, $d_2$ is calculated from the value of $A_t/D$ that solves Equation~\eqref{eq:equity} divided by $D$, which is $E_t/D = (A_t/D) \, N(d_1) - e^{-r(T-t)} N(d_2)$.}
+  \label{fig:lm}
+\end{figure}
+
+\section{Structural GARCH}\label{sec:sgarch}
+
+The volatility of a firm's equity is the volatility of its assets multiplied by the leverage multiplier, and both change over time. The volatility of the assets, which Merton's model takes to be constant, changes because it is stochastic. The leverage multiplier changes because the value of a firm's equity moves with its share price every day, whereas the amount that the firm owes changes little. When the share price falls, the debt-to-equity ratio rises, and by Figure~\ref{fig:lm} the leverage multiplier rises with it. The equity then becomes more volatile, even if the firm's assets are no more volatile than before. This response of the volatility of equity to its price is called the \textit{leverage effect}.
+
+The Structural GARCH model of Engle and Siriwardane (2018) describes how each of the two changes. The volatility of the assets follows the \textit{GJR-GARCH model} of Glosten, Jagannathan, and Runkle (1993), which is the GARCH model of Lecture 4 with one additional term. Let $r_{A,t}$ denote the return on the firm's assets on day $t$ minus its average daily return, and let $\sigma_{A,t}^2$ denote the variance of $r_{A,t}$ given the returns on all earlier days, which is known as its \textit{conditional variance}. In this model,
+\begin{equation}\label{eq:garch}
+  \sigma_{A,t}^2 = \omega + \alpha \, r_{A,t-1}^2 + \gamma \, I_{t-1} \, r_{A,t-1}^2 + \beta \, \sigma_{A,t-1}^2 ,
+\end{equation}
+where $\gamma$ is a positive constant and the indicator $I_{t-1}$ equals one if $r_{A,t-1}$ is negative and zero otherwise. The additional term, $\gamma \, I_{t-1} \, r_{A,t-1}^2$, lets a negative return on the assets raise their variance by more than an equally large positive return, whatever the firm's leverage.
+
+The leverage multiplier then turns the return on the assets into the return on the equity. Let $r_{E,t}$ denote the return on the firm's equity on day $t$, which is the return from holding its shares, also measured relative to its average, and let $LM_{t-1}$ denote the leverage multiplier at the end of day $t-1$. In Merton's model, the return on the equity is the return on the assets times this multiplier, by Equation~\eqref{eq:return-merton}. That result assumes that the volatility of the assets is constant. When the volatility is stochastic, leverage may amplify it by more or by less than the multiplier. The Structural GARCH model allows for this by raising the multiplier to a power $\phi$, which is estimated from the data,
+\begin{equation}\label{eq:returns}
+  r_{E,t} = LM_{t-1}^{\,\phi} \; r_{A,t} .
+\end{equation}
+Because $LM_{t-1}$ is known at the end of day $t-1$, the volatility of the equity on day $t$ is the volatility of the assets multiplied by the same factor,
+
+{\Large
+\setlength{\fboxrule}{0.8pt}%
+\setlength{\fboxsep}{12pt}%
+\begin{equation}\label{eq:sgarch}
+  \boxed{\;\sigma_{E,t} = LM_{t-1}^{\,\phi} \; \sigma_{A,t}\;}
+\end{equation}
+}
+
+\noindent We call the factor $LM_{t-1}^{\,\phi}$ the \textit{amplification}. The parameter $\phi$ measures how strongly the amplification responds to the firm's leverage. When $\phi = 1$, the amplification is the leverage multiplier itself, as in Merton's model. When $\phi = 0$, the amplification is one whatever the firm's leverage, so the equity is exactly as volatile as the assets and there is no leverage effect. The larger $\phi$ is, the stronger the leverage effect.
+
+\section{Estimation}\label{sec:estimation}
+
+We estimate the Structural GARCH model by maximum likelihood, as Lecture 4 does for the GARCH model. As in that lecture, we treat returns as \textit{conditionally Gaussian}, which means that the return on each day is normally distributed given what is known at the end of the day before. The return on the equity on day $t$ then has mean zero and variance $\sigma_{E,t}^2$, so the height of its bell curve is
+\begin{equation}\label{eq:density}
+  f_t(r_{E,t}) = \frac{1}{\sqrt{2 \pi \sigma_{E,t}^2}} \, e^{-r_{E,t}^2 / (2 \sigma_{E,t}^2)} , \qquad \sigma_{E,t} = LM_{t-1}^{\,\phi} \; \sigma_{A,t} ,
+\end{equation}
+where the volatility is that of Equation~\eqref{eq:sgarch}. Substituting this volatility, taking the logarithm, and adding over the $M$ days in the sample gives the log-likelihood
+\begin{equation}\label{eq:loglik}
+  \ell(\omega, \alpha, \gamma, \beta, \phi) = -\frac{1}{2} \sum_{t=1}^{M} \left[ \ln\left( 2 \pi \, LM_{t-1}^{\,2\phi} \, \sigma_{A,t}^2 \right) + \frac{r_{E,t}^2}{LM_{t-1}^{\,2\phi} \, \sigma_{A,t}^2} \right] .
+\end{equation}
+The estimates $\hat{\omega}$, $\hat{\alpha}$, $\hat{\gamma}$, $\hat{\beta}$, and $\hat{\phi}$ are the values that maximize Equation~\eqref{eq:loglik}, which a computer finds by searching over values of the parameters.
+
+Evaluating Equation~\eqref{eq:loglik} requires the return on the equity, the variance of the assets, and the leverage multiplier on each day. The return on the equity is observed. For any values of the parameters, the variance of the assets follows from it, because Equation~\eqref{eq:returns} gives the return on the assets as $r_{A,t} = r_{E,t} / LM_{t-1}^{\,\phi}$. Substituting this return into Equation~\eqref{eq:garch} gives
+\begin{equation}\label{eq:garch-equity}
+  \sigma_{A,t}^2 = \omega + \left( \alpha + \gamma \, I_{t-1} \right) \left( \frac{r_{E,t-1}}{LM_{t-2}^{\,\phi}} \right)^{\!2} + \beta \, \sigma_{A,t-1}^2 ,
+\end{equation}
+so the variance of the assets on each day is calculated from the variance, the return on the equity, and the leverage multiplier of earlier days.
+
+The leverage multiplier is calculated from Equation~\eqref{eq:lm-de}. The value of the equity, $E_t$, is the firm's \textit{market capitalization}, the price of a share times the number of shares. For the face value $D$, we use the firm's \textit{book debt}, the debt recorded on its balance sheet, which is reported every quarter. The risk-free rate and the time until the debt is due are set beforehand. The remaining input is $d_2$, which Equation~\eqref{eq:d} gives once the value of the assets, $A_t$, is known. It is the value that solves Equation~\eqref{eq:equity} at the observed value of the equity. Equations~\eqref{eq:equity} and \eqref{eq:d} take the volatility of the assets to be constant, so for $\sigma_A$ we use the average level that Equation~\eqref{eq:garch} implies in the long run, known as the \textit{unconditional volatility}, expressed per year.
+
+Taking logarithms of Equation~\eqref{eq:sgarch} shows what the estimate $\hat{\phi}$ measures,
+\begin{equation}\label{eq:log}
+  \ln \sigma_{E,t} = \phi \, \ln LM_{t-1} + \ln \sigma_{A,t} .
+\end{equation}
+The parameter $\phi$ is the slope of the logarithm of the volatility of the equity in the logarithm of the leverage multiplier, for a given volatility of the assets. The estimate $\hat{\phi}$ is therefore large if returns on the equity become much larger in size for a given rise in the leverage multiplier, by more than the volatility of the assets accounts for.
+
+\section{Equity Volatility in the Financial Crisis}\label{sec:crisis}
+
+In the financial crisis of 2008, the equity of financial firms became extremely volatile, both because the firms' assets became more volatile and because leverage amplified that volatility by more than before (Engle and Siriwardane, 2018). We show this for individual firms by estimating the Structural GARCH model for the equity of four large banks, Bank of America, Citigroup, JPMorgan Chase, and Wells Fargo. Leverage matters especially for the equity of banks, because banks finance most of their assets by borrowing, for example from their depositors.
+
+The sample is the 2,518 trading days from January 2007 to December 2016, with share prices and dividends from Yahoo Finance. Book debt is the bank's total liabilities, which is everything that the bank owes. It comes from the bank's quarterly reports, as does the number of shares. As in Figure~\ref{fig:lm}, the risk-free rate is 3\% and the debt is due in two years, on every day of the sample.
+
+Leverage amplifies the volatility of each bank's assets. To see this, Table~\ref{tab:estimates} reports the estimate of $\phi$ for each bank, with its standard error and the $t$-statistic of the hypothesis that there is no leverage effect, $\phi = 0$. The estimates lie between 1.03 and 1.48. The $t$-statistic is between 3.6 and 14.8, above the critical value of 1.96 for every bank, so the hypothesis is rejected.
+
+\begin{table}[H]
+  \centering
+  \caption{Maximum likelihood estimates of $\phi$ in the Structural GARCH model for the daily equity returns of four banks, January 2007 to December 2016. The $t$-statistic is that of the hypothesis $\phi = 0$.}
+  \label{tab:estimates}
+  \input{output/table1_estimates.tex}
+\end{table}
+
+During the crisis, both the volatility of the assets and the amplification rose at every bank. Table~\ref{tab:crisis} reports the averages of the volatility of the equity, the volatility of the assets, and the amplification before and during the crisis. For Bank of America, the average volatility of the equity rose approximately tenfold, from 15.4\% to 149.7\% per year. By Equation~\eqref{eq:sgarch}, this rise is approximately the product of the rise in the volatility of the assets and the rise in the amplification,
+\begin{equation}\label{eq:bac}
+  \underbrace{\frac{149.7}{15.4}}_{\text{equity}} \;\approx\; \underbrace{\frac{6.8}{2.2}}_{\text{assets}} \times \underbrace{\frac{23.8}{7.0}}_{\text{amplification}} .
+\end{equation}
+The volatility of the assets thus rose approximately threefold, and leverage amplified it more than three times as strongly as before. The amplification rose because the fall in the share price raised the average debt-to-equity ratio from approximately 6 to 30.
+
+\begin{table}[H]
+  \centering
+  \caption{Averages of the daily series in Figure~\ref{fig:banks} before the crisis (January to June 2007) and during it (September 15, 2008 to June 2009). Volatilities are per year.}
+  \label{tab:crisis}
+  \input{output/table2_crisis.tex}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.94\textwidth]{bank_volatility.pdf}
+  \caption{The volatility of the equity, the volatility of the assets, and the amplification, $LM_{t-1}^{\,\phi}$, of four banks at the estimated parameters, January 2007 to December 2009. The dotted line marks the failure of Lehman Brothers on September 15, 2008. Citigroup's amplification falls at the end of July 2009 because the bank issued new shares, which lowered its debt-to-equity ratio.}
+  \label{fig:banks}
+\end{figure}
+
+Because of leverage, equity can remain volatile even after the firm's assets have become calmer. To see this, Figure~\ref{fig:banks} plots the three series on each day, where the volatility of the equity is the product of the other two by Equation~\eqref{eq:sgarch}. The volatility of the assets peaked in the autumn of 2008, soon after the investment bank Lehman Brothers failed on September 15. The amplification peaked in March 2009, when the banks' share prices were at their lowest and their debt-to-equity ratios at their highest. By then, the assets were less volatile than in the previous October, but leverage amplified their volatility more strongly. At Wells Fargo, for example, the average volatility of the assets fell from 7.6\% in October 2008 to 2.0\% in March 2009, but the average amplification rose from 14.4 to 91.7, so the average volatility of the equity rose from 110\% to 185\%. The volatility of a firm's equity thus depends on how the firm is financed as well as on what the firm owns.
+
+\section*{References}
+
+{\small
+\begin{description}[leftmargin=1.2em,labelindent=0pt,itemsep=2pt,font=\normalfont]
+  \item Black, Fischer, and Myron Scholes (1973). ``The Pricing of Options and Corporate Liabilities.'' \textit{Journal of Political Economy} 81(3): 637--654.
+  \item Engle, Robert F., and Emil N. Siriwardane (2018). ``Structural GARCH: The Volatility-Leverage Connection.'' \textit{Review of Financial Studies} 31(2): 449--492.
+  \item Glosten, Lawrence R., Ravi Jagannathan, and David E. Runkle (1993). ``On the Relation between the Expected Value and the Volatility of the Nominal Excess Return on Stocks.'' \textit{Journal of Finance} 48(5): 1779--1801.
+  \item Merton, Robert C. (1974). ``On the Pricing of Corporate Debt: The Risk Structure of Interest Rates.'' \textit{Journal of Finance} 29(2): 449--470.
+\end{description}
+}
+
+\end{document}

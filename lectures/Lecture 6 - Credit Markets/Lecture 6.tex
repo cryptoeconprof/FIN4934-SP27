@@ -1,0 +1,207 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\graphicspath{{output/}}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em}
+
+\begin{document}
+
+\begin{center}
+  {\large AI Research Methods in Finance}\\[0.25em]
+  {\large Professor Fahad Saleh}\\[0.25em]
+  \bigskip
+  {\Large\bfseries Lecture 6: Credit Markets}\\[0.35em]
+\end{center}
+
+\vspace{0.5em}
+
+A corporate bond is a promise by a firm to make payments to investors. The return that investors earn if the firm makes every promised payment is called the yield of the bond. The return that they expect to earn is lower than the yield, because the firm may default. This expected return is still higher than the return on a bond of the U.S.\ government, and the difference is a risk premium, which is generally larger for bonds that are more likely to default. The model of Merton (1974), which Lecture 5 used to value the equity of a firm, explains this risk premium: if the firm defaults, investors receive only what its assets are worth, so corporate bonds carry part of the risk of those assets. The risk premium is larger when the firm has more leverage and when its assets are more volatile. In the data, however, the risk premium is larger than the model implies, which is known as the credit spread puzzle (Huang and Huang, 2012).
+
+\section{Yields and Expected Returns}\label{sec:yields}
+
+A \textit{bond} is a promise by a borrower to make payments to investors on given dates, and a \textit{corporate bond} is a bond for which the borrower is a firm. Some bonds promise fixed payments, and others promise payments that vary with an interest rate. We consider the simplest case, a \textit{zero-coupon bond}, which promises one fixed payment, its \textit{face value} $D$, at date $T$. The firm may default, in which case investors receive less than $D$. Two returns describe such a bond. The \textit{yield} is the return per year that investors earn if they receive the face value. The \textit{expected return} is the return per year that they earn on the payment that they receive on average, which takes into account that the firm may default. The expected return is therefore lower than the yield. To show this, we write an equation for each of the two returns and then compare the two equations.
+
+We begin with the yield, denoted $y$. Let $B_t$ denote the price of the bond at date $t$, before date $T$. The number of years until the bond is due, $T-t$, is called its \textit{maturity}. An investment of $B_t$ that earns $y$ per year for $T-t$ years grows to $B_t (1+y)^{T-t}$. Because the yield is the return that investors earn if they receive the face value, this amount equals the face value,
+\begin{equation}\label{eq:yield}
+  B_t \, (1+y)^{T-t} = D .
+\end{equation}
+
+We turn to the expected return, denoted $\mu$. Let $p$ denote the probability that the firm defaults, which is positive. If the firm defaults, investors receive the fraction $w$ of the face value, called the \textit{recovery rate}, which is less than one. Investors thus receive $D$ with probability $1-p$ and $wD$ with probability $p$, so the payment that they receive on average, called the \textit{expected payment}, is $(1-p)D + p\,wD$. Because the expected return is the return that investors earn on the expected payment, an investment of $B_t$ that earns $\mu$ per year for $T-t$ years grows to the expected payment,
+\begin{equation}\label{eq:mu}
+  B_t \, (1+\mu)^{T-t} = (1-p) D + p \, w D .
+\end{equation}
+
+We now compare the two equations. Because $p$ is positive and $w$ is less than one, the expected payment is less than the face value,
+\begin{equation}\label{eq:bound}
+  (1-p) D + p \, w D < (1-p) D + p \, D = D .
+\end{equation}
+By Equation~\eqref{eq:mu}, the left side of this inequality is $B_t (1+\mu)^{T-t}$. By Equation~\eqref{eq:yield}, the right side is $B_t (1+y)^{T-t}$. Therefore,
+\begin{equation}\label{eq:compare}
+  B_t \, (1+\mu)^{T-t} < B_t \, (1+y)^{T-t} .
+\end{equation}
+Dividing both sides by $B_t$ gives $(1+\mu)^{T-t} < (1+y)^{T-t}$. The two sides have the same exponent, which is positive, so the side with the smaller value has the smaller base, $1+\mu < 1+y$. Subtracting one from both sides gives\nopagebreak
+
+{\Large
+\setlength{\fboxrule}{0.8pt}%
+\setlength{\fboxsep}{12pt}%
+\begin{equation}\label{eq:lower}
+  \boxed{\;\mu < y\;}
+\end{equation}
+}
+
+The expected return on a corporate bond is lower than its yield.
+
+\section{The Risk Premium on Corporate Bonds}\label{sec:premium}
+
+Corporate bonds have a positive risk premium, and it is generally larger for bonds that are more likely to default. By Lecture 2, the risk premium on an investment in an efficient market is its expected return minus the risk-free rate. We therefore calculate the expected return on a corporate bond from its yield, subtract the risk-free rate, and compare the result across bonds that differ in how likely they are to default.
+
+For the risk-free rate, we use the yield of a \textit{Treasury bond}, which is a bond for which the borrower is the U.S.\ government. The government is regarded as certain to pay, so the yield of a Treasury bond is also its expected return. Let $r$ denote the yield of a Treasury bond with the same maturity as the corporate bond. The risk premium on the corporate bond is then
+
+{\Large
+\setlength{\fboxrule}{0.8pt}%
+\setlength{\fboxsep}{12pt}%
+\begin{equation}\label{eq:rp}
+  \boxed{\;\text{Risk premium} = \mu - r\;}
+\end{equation}
+}
+
+To calculate the risk premium, we need the expected return $\mu$, which we obtain from the yield. The expected payment in Equation~\eqref{eq:mu} can be written as $[1 - p(1-w)] D$. The term $p(1-w)$ is the fraction of the face value that investors lose on average, called the \textit{expected loss}. Dividing Equation~\eqref{eq:mu} by Equation~\eqref{eq:yield} gives
+\begin{equation}\label{eq:ratio}
+  \left( \frac{1+\mu}{1+y} \right)^{T-t} = 1 - p(1-w) ,
+\end{equation}
+and solving for $\mu$ gives
+\begin{equation}\label{eq:return}
+  \mu = (1+y) \left[ 1 - p(1-w) \right]^{1/(T-t)} - 1 .
+\end{equation}
+
+We apply Equation~\eqref{eq:return} to bonds with a maturity of ten years, grouped by credit rating. A \textit{credit rating} is a grade given by a rating agency, such as Moody's, according to how likely the borrower is to pay. Moody's ratings run from Aaa, for the borrowers that are most likely to pay, through Aa, A, Baa, Ba, B, Caa, and Ca, to C, the lowest rating. We use the six ratings from Aaa to B, which are those that Huang and Huang (2012) study. For each rating, we set $p$ equal to the \textit{default rate}, the fraction of bonds with that rating that defaulted within ten years, and $w$ equal to the average recovery rate. Table~\ref{tab:premium} reports the results. For example, a Baa bond has a yield of 9.94\% and an expected return of 9.70\%. The yield of a Treasury bond is 8\%, so the risk premium on the Baa bond is 1.70\% per year.
+
+\begin{table}[H]
+  \centering
+  \caption{The risk premium on corporate bonds with a maturity of ten years. All numbers are in percent, and all but the default rate are per year. The expected return is calculated from Equation~\eqref{eq:return}, and the risk premium is the expected return minus 8\%, the yield of a Treasury bond that Huang and Huang (2012) use. The yield is 8\% plus the average difference between corporate and Treasury yields that Huang and Huang (2012) report, which covers 1973 to 1993 for ratings from Aaa to Baa and comes from a separate study for Ba and B. The default rate covers 1973 to 1998, and the recovery rate is 51.31\% for every rating, both from Moody's as reported by Huang and Huang (2012). Each bond is treated as a zero-coupon bond.}
+  \label{tab:premium}
+  \input{output/table1_risk_premium.tex}
+\end{table}
+
+Table~\ref{tab:premium} shows that the risk premium is positive at every rating. It is also generally larger for bonds with lower ratings: it rises from 0.59\% for Aaa bonds to approximately 2\% for bonds rated Ba or B.
+
+\section{The Risk Premium in Merton's Model}\label{sec:merton}
+
+Merton's model, which Lecture 5 used to value the equity of a firm, explains why corporate bonds have a risk premium. In the model, investors in the bond receive less than the face value when the firm's assets are worth too little to pay it. They therefore bear part of the risk of the assets, and the risk premium compensates them for bearing it. The risk premium is larger when the firm has more leverage and when its assets are more volatile. To see this, we first obtain the price of the bond from the value of the equity in Lecture 5, and we then use this price to calculate the risk premium.
+
+In Merton's model, the firm's debt is a single zero-coupon bond with face value $D$ that is due at date $T$. Let $A_t$ denote the value of the firm's assets and $E_t$ the value of its equity. The shareholders are residual claimants, so the equity is worth whatever the assets are worth beyond the value of the debt, $E_t = A_t - B_t$. The price of the bond is therefore $B_t = A_t - E_t$. Substituting the value of the equity from Lecture 5 gives
+\begin{equation}\label{eq:debt}
+  B_t = A_t - E_t = A_t \left[ 1 - N\big(d_1(r)\big) \right] + \frac{D}{(1+r)^{T-t}} \, N\big(d_2(r)\big) ,
+\end{equation}
+where $D/(1+r)^{T-t}$ is the face value discounted to date $t$, which Lecture 5 writes as $D e^{-r(T-t)}$. Here $d_1(r)$ and $d_2(r)$ are the $d_1$ and $d_2$ of Lecture 5. We write them as functions because we use them below for a second rate as well. For any rate $x$ per year,
+\begin{equation}\label{eq:dx}
+  d_1(x) = \frac{\ln(A_t/D) + \left( \ln(1+x) + \sigma_A^2/2 \right) (T-t)}{\sigma_A \sqrt{T-t}} , \qquad d_2(x) = d_1(x) - \sigma_A \sqrt{T-t} ,
+\end{equation}
+where $\sigma_A$ is the volatility of the assets. The term $\ln(1+x)$ appears because $x$ is a return per year, whereas the rate in Lecture 5 is the exponent of $e$, and $e^{\ln(1+x)} = 1+x$.
+
+The expected return on the bond follows from its price and the expected payment, as in Section~\ref{sec:yields}. In Merton's model, the payment depends on what the assets are worth at date $T$. If they are worth more than $D$, investors in the bond receive $D$. Otherwise, the firm defaults, and they receive all of the assets. The payment is therefore
+\begin{equation}\label{eq:payment}
+  B_T =
+  \begin{cases}
+    D & \text{if } A_T > D , \\
+    A_T & \text{if } A_T \leq D .
+  \end{cases}
+\end{equation}
+Let $\mu_A$ denote the expected return on the assets per year. The probability that the assets are worth more than $D$ at date $T$, so that the firm does not default, is $N(d_2(\mu_A))$. The expected payment is
+\begin{equation}\label{eq:expected}
+  \mathbb{E}[B_T] = \underbrace{A_t (1+\mu_A)^{T-t} \left[ 1 - N\big(d_1(\mu_A)\big) \right]}_{\text{average payment from default}} + \underbrace{D \, N\big(d_2(\mu_A)\big)}_{\text{average payment without default}} .
+\end{equation}
+An investment of $B_t$ that earns the expected return $\mu$ per year grows to the expected payment, so $B_t (1+\mu)^{T-t} = \mathbb{E}[B_T]$. Solving for $\mu$ and subtracting the risk-free rate gives the risk premium on the bond,\nopagebreak
+
+{\Large
+\setlength{\fboxrule}{0.8pt}%
+\setlength{\fboxsep}{12pt}%
+\begin{equation}\label{eq:premium}
+  \boxed{\;\mu - r = \left( \frac{\mathbb{E}[B_T]}{B_t} \right)^{\frac{1}{T-t}} - 1 - r\;}
+\end{equation}
+}
+
+The risk premium on the bond is positive if the assets have a positive risk premium, $\mu_A > r$. To see this, suppose first that $\mu_A = r$. The expected payment in Equation~\eqref{eq:expected} is then the price in Equation~\eqref{eq:debt} multiplied by $(1+r)^{T-t}$, so the expected return on the bond is $r$ and its risk premium is zero. The higher $\mu_A$ is, the more the assets are worth on average at date $T$, and the higher the expected payment is for the same price $B_t$. The risk premium on the bond is therefore positive if $\mu_A$ is higher than $r$. This is the case for most firms, because their assets lose value when the market does, so by Lecture 2 the assets have a positive risk premium.
+
+The size of the risk premium on the bond depends on the firm's leverage and on the volatility of its assets. We measure leverage by the \textit{leverage ratio}, $B_t/A_t$, which is the value of the debt divided by the value of the assets. If the leverage ratio is higher, a smaller fall in the value of the assets is enough for the firm to default. If the assets are more volatile, large falls in their value are more likely. In both cases, the payment to investors in the bond depends more on the value of the assets, so the bond carries more of their risk. Figure~\ref{fig:merton} shows this by plotting Equation~\eqref{eq:premium} against the leverage ratio for two volatilities of the assets. At a leverage ratio of 43\%, for example, the risk premium is 0.39\% per year if the volatility of the assets is 20\%, and 1.12\% if it is 30\%.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.5\textwidth]{merton_premium.pdf}
+  \caption{The risk premium on a corporate bond in Merton's model, from Equation~\eqref{eq:premium}, against the leverage ratio, $B_t/A_t$, for two volatilities of the assets. The bond is due in ten years, the risk-free rate is 8\% per year, and the expected return on the assets is 13\% per year. At each leverage ratio, $D$ is set so that Equation~\eqref{eq:debt} holds.}
+  \label{fig:merton}
+\end{figure}
+
+Leverage helps to explain why the risk premium in Table~\ref{tab:premium} is generally larger for bonds with lower ratings. Firms with lower ratings have more leverage: the leverage ratio is on average 13\% for firms rated Aaa, 43\% for firms rated Baa, and 66\% for firms rated B (Huang and Huang, 2012).
+
+\section{The Credit Spread Puzzle}\label{sec:puzzle}
+
+The risk premium on corporate bonds is larger in the data than in Merton's model. This gap is called the \textit{credit spread puzzle}, after the \textit{credit spread}, which is the yield of a corporate bond minus the yield of a Treasury bond and is likewise larger in the data. To measure the gap, we calculate the risk premium in the model for the bonds of Table~\ref{tab:premium}. We first choose the inputs of the model so that it matches data on the firms of each rating other than the risk premium on their bonds. We then calculate the risk premium on their bonds from Equation~\eqref{eq:premium} and compare it with the risk premium in the data.
+
+The model has five inputs. The first two are the same as in Table~\ref{tab:premium}: the maturity is ten years, and the risk-free rate is 8\%. The other three are the face value of the debt relative to the value of the assets, $D/A_t$, the volatility of the assets, $\sigma_A$, and the expected return on the assets, $\mu_A$. We choose these three so that the model matches three numbers that Huang and Huang (2012) report for the firms of each rating: the leverage ratio, the default rate, and the risk premium on the equity. Choosing the inputs of a model so that it matches data is called \textit{calibration}. The risk premium on the bond is not one of the three numbers. Once the inputs match the three numbers, they determine the risk premium on the bond in the model, which may therefore differ from the one in the data.
+
+Each of the three numbers gives one equation. First, dividing Equation~\eqref{eq:debt} by $A_t$ gives the leverage ratio,
+\begin{equation}\label{eq:cal-leverage}
+  \frac{B_t}{A_t} = 1 - N\big(d_1(r)\big) + \frac{D/A_t}{(1+r)^{T-t}} \, N\big(d_2(r)\big) .
+\end{equation}
+Second, the default rate is the probability that the firm defaults, which is one minus the probability that it does not,
+\begin{equation}\label{eq:cal-default}
+  p = 1 - N\big(d_2(\mu_A)\big) .
+\end{equation}
+Third, let $\mu_E$ denote the expected return on the equity per year. Lecture 5 showed that, over a short period, leverage multiplies the return on the assets by the leverage multiplier, $LM_t$. The equity therefore has $LM_t$ times the quantity of each risk that the assets have, so by Lecture 2 its risk premium is $LM_t$ times that of the assets,
+\begin{equation}\label{eq:cal-equity}
+  \mu_E - r = LM_t \, (\mu_A - r) , \qquad LM_t = N\big(d_1(r)\big) \, \frac{A_t}{E_t} .
+\end{equation}
+For each rating, a computer finds the values of $D/A_t$, $\sigma_A$, and $\mu_A$ that solve these three equations. Table~\ref{tab:calibration} reports the three numbers from the data and the three inputs that match them.
+
+\begin{table}[H]
+  \centering
+  \caption{The calibration of Merton's model. The leverage ratio, the default rate over ten years, and the risk premium on the equity are from Table 1 of Huang and Huang (2012). The inputs solve Equations~\eqref{eq:cal-leverage} to \eqref{eq:cal-equity} for a maturity of ten years and a risk-free rate of 8\% per year. The last column is the risk premium on the bond from Equation~\eqref{eq:premium}. All numbers except $D/A_t$ are in percent, and all except the leverage ratio, the default rate, and $D/A_t$ are per year.}
+  \label{tab:calibration}
+  \setlength{\tabcolsep}{5.4pt}%
+  \input{output/table2_calibration.tex}
+\end{table}
+
+With the inputs in hand, we calculate the risk premium on the bond for each rating. Take a Baa bond as an example. By Equation~\eqref{eq:debt}, the price of the bond in the model is \$44.85 for each \$100 of face value. By Equation~\eqref{eq:expected}, the expected payment is \$99.14. By Equation~\eqref{eq:premium}, the risk premium on the bond in the model is therefore
+\begin{equation}\label{eq:baa-model}
+  \left( \frac{99.14}{44.85} \right)^{1/10} - 1 - 0.08 = 0.0026 ,
+\end{equation}
+or 0.26\% per year. In the data, a Baa bond has a yield of 9.94\%, so by Equation~\eqref{eq:yield} its price is $100/(1.0994)^{10} = 38.77$ dollars. By Equation~\eqref{eq:mu}, with a default rate of 4.39\% and a recovery rate of 51.31\%, the expected payment is \$97.86. The risk premium on the bond in the data is therefore
+\begin{equation}\label{eq:baa-data}
+  \left( \frac{97.86}{38.77} \right)^{1/10} - 1 - 0.08 = 0.0170 ,
+\end{equation}
+or 1.70\% per year, as in Table~\ref{tab:premium}. Investors thus pay far less for the bond in the data than in the model, although the expected payment is almost the same.
+
+Figure~\ref{fig:puzzle} repeats this comparison for every rating. The risk premium on the bond in the model is smaller than the risk premium in the data at each of them. This is a puzzle because the model matches both how often the firms default and the risk premium on their equity, which is a claim to the same assets as their debt. Huang and Huang (2012) find a similar gap in a version of the model that also matches the recovery rate.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.57\textwidth]{model_premium.pdf}
+  \caption{The risk premium on corporate bonds with a maturity of ten years, in percent per year. The risk premium in the data is that of Table~\ref{tab:premium}, and the risk premium in the model is that of Table~\ref{tab:calibration}.}
+  \label{fig:puzzle}
+\end{figure}
+
+The literature has proposed several explanations. One is that investors also require a risk premium for the risk that the assets become more volatile, whereas Merton's model takes their volatility to be constant (Du, Elkamhi, and Ericsson, 2019). Another is that corporate bonds are harder to sell quickly than Treasury bonds, so investors require a higher return to hold them (Huang and Huang, 2012).
+
+\section*{References}
+
+{\small
+\begin{description}[leftmargin=1.2em,labelindent=0pt,itemsep=2pt,font=\normalfont]
+  \item Du, Du, Redouane Elkamhi, and Jan Ericsson (2019). ``Time-Varying Asset Volatility and the Credit Spread Puzzle.'' \textit{Journal of Finance} 74(4): 1841--1885.
+  \item Huang, Jing-Zhi, and Ming Huang (2012). ``How Much of the Corporate-Treasury Yield Spread Is Due to Credit Risk?'' \textit{Review of Asset Pricing Studies} 2(2): 153--202.
+  \item Merton, Robert C. (1974). ``On the Pricing of Corporate Debt: The Risk Structure of Interest Rates.'' \textit{Journal of Finance} 29(2): 449--470.
+\end{description}
+}
+
+\end{document}
