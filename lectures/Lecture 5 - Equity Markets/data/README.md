@@ -42,9 +42,8 @@ Columns of `four_banks_2006Q4_2016Q4.csv`:
 
 1. On [Yahoo Finance](https://finance.yahoo.com), open the page of each bank (BAC, C, JPM, and WFC) and select
    **Historical Data**.
-2. Set the time period to December 1, 2006 through December 30, 2016 and the frequency to daily. The page shows the
-   prices and dividends at no cost. Downloading them as a file requires a paid Yahoo Finance subscription, so a student
-   without one copies the table from the page into a spreadsheet.
+2. Set the time period to December 1, 2006 through December 30, 2016 and the frequency to daily, and copy the table from
+   the page into a spreadsheet.
 3. Use the column for the closing price adjusted for splits only, not the one that is also adjusted for dividends. The
    page lists each dividend on a row of its own.
 4. Save the prices of the four banks in one file, `data/yahoo/bank_prices.csv`, with the columns listed for that file
