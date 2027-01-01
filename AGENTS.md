@@ -36,7 +36,7 @@ presentations and research project.
 - The purposes behind the design, to draw on when explaining it:
   - **A handout for each lecture, built around data work.** Each handout states the ideas students need, and its
     empirical results are produced by code that students can run themselves. The course teaches empirical
-    research by doing it, so every number in a handout can be regenerated from the repository.
+    research by doing it, so the repository holds the code that produces each handout's results.
   - **Estimation and causal inference first.** Lecture 1 lays the foundation the rest of the course relies on:
     what an estimator is, why consistency matters, and why a regression measures a causal effect only when the
     orthogonality condition holds. Later topics apply these ideas.
@@ -60,8 +60,8 @@ presentations and research project.
 
 - Each lecture folder has the same layout (see the [lecture index](lectures/README.md)): `code/` holds one
   commented Python script per figure or table, named after it; `data/` holds the raw data with a README giving
-  its source; `output/` holds what the scripts produce. Scripts run from the lecture folder, read only `data/`,
-  and write only `output/`. The required packages are in [requirements.txt](requirements.txt).
+  its source, and that README says when data are not stored in the repository; `output/` holds what the scripts
+  produce. Scripts run from the lecture folder, read only `data/`, and write only `output/`. The required packages are in [requirements.txt](requirements.txt).
 - When a student wants to reproduce a figure or table, find its script through the lecture's `code/README.md`,
   run it (installing the packages if needed), and compare the output with the handout. Explain what each step
   of the script does and how it maps to the handout's equations. State whether you actually ran the code.

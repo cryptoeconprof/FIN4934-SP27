@@ -10,10 +10,10 @@ Sample   call options on the S&P 500 index expiring September 17, 2027 that trad
          prices consist almost entirely of what they would pay if exercised immediately, so small errors in
          those prices move their implied volatilities a lot.
 
-Data     data/yahoo/spx_options_20261201_exp20270917.csv (created by code/get_data.py; not in the repository)
+Data     data/yahoo/spx_options_20261201_exp20270917.csv (not stored here; see data/README.md)
          data/fred/DGS1.csv
 Output   output/implied_volatility.pdf and output/figure5_implied_volatility.csv (summary numbers only)
-Run      python code/figure5_implied_volatility.py   (from the lecture folder, after python code/get_data.py)
+Run      python code/figure5_implied_volatility.py   (from the lecture folder)
 """
 import matplotlib.pyplot as plt
 import pandas as pd

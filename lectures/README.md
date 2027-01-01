@@ -23,14 +23,13 @@ Each lecture has one folder, `Lecture N - <Topic>/`, with the same layout:
 |---|---|
 | `Lecture N.pdf`, `Lecture N.tex` | the handout and its source |
 | `code/` | one commented Python script per figure or table, named after it (e.g., `figure1_...py`, `tables1_2_...py`), plus, for some lectures, `get_data.py`, which downloads the data; `code/README.md` maps scripts to handout items |
-| `data/` | the raw data exactly as downloaded, one subfolder per source; `data/README.md` gives each source, its download date, and the variables used |
+| `data/` | the raw data exactly as downloaded, one subfolder per source, except the data named below that are not stored here; `data/README.md` gives each source, its download date, and the variables used |
 | `output/` | figures and tables produced by the scripts; the handout includes them from here |
 
 Run the scripts from the lecture folder, for example `python code/figure1_coin_sampling.py`. Scripts read only
 `data/` and write only `output/`, so rerunning a script reproduces the corresponding handout item. The required
-Python packages are listed in [requirements.txt](../requirements.txt). All data are public. The option prices of
-Lecture 3 are not stored here, because their source allows personal use only: run `python code/get_data.py` in that
-lecture's folder to download them, as its [data guide](<Lecture 3 - Contingent Claims Pricing/data/README.md>) explains.
-The share prices of Lecture 5 and the monthly series from FRED of Lecture 8 are not stored here either. The data guides of
-[Lecture 5](<Lecture 5 - Equity Markets/data/README.md>) and [Lecture 8](<Lecture 8 - Banking/data/README.md>) say what the
+Python packages are listed in [requirements.txt](../requirements.txt). All data are public, but three
+lectures use data that are not stored here: the option prices of Lecture 3, the share prices of Lecture 5, and the monthly
+series from FRED of Lecture 8. The data guides of [Lecture 3](<Lecture 3 - Contingent Claims Pricing/data/README.md>),
+[Lecture 5](<Lecture 5 - Equity Markets/data/README.md>), and [Lecture 8](<Lecture 8 - Banking/data/README.md>) say what the
 data are, where they come from, and which files the scripts read.

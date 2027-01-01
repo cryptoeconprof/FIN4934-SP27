@@ -2,7 +2,7 @@
 
     DATE        the pricing date, December 1, 2026
     EXPIRATION  the options' expiration date, September 17, 2027
-    S           the S&P 500 index's closing level on DATE (from the Yahoo Finance download)
+    S           the S&P 500 index's closing level on DATE (from Yahoo Finance, in the file of option prices)
     T           time remaining until expiration in years (written T - t in the handout): calendar days from DATE
                 to EXPIRATION, divided by 365
     r           the one-year Treasury yield on DATE (FRED series DGS1), used as the risk-free rate
