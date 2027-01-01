@@ -5,9 +5,9 @@ University of Florida in Spring 2027 as a half-semester course. The course train
 students to conduct empirical finance research using artificial intelligence and
 aims to encourage students to pursue research.
 
-This file provides course context and student setup guidance for the AI teaching
-assistant. Students interact with the TA through their chosen interface. The
-repository supplies the syllabus, released materials, and the TA's behavioral
+This file provides course context and student setup guidance for the AI
+Assistant. Students interact with the AI Assistant through their chosen interface. The
+repository supplies the syllabus, released materials, and the AI Assistant's behavioral
 instructions in [AGENTS.md](AGENTS.md), which Codex reads directly and Claude reads through
 [CLAUDE.md](CLAUDE.md).
 
@@ -38,7 +38,7 @@ instructor recommends the ChatGPT desktop app and its Codex interface:
    [local-project guide](https://learn.chatgpt.com/docs/projects#use-local-projects-for-folders-and-codebases)
    describes folder selection.
 4. The student starts a new conversation. The repository instructions establish
-   Codex's teaching-assistant role.
+   Codex's AI Assistant role.
 
 The app's current documentation calls the mode in step 2 **Work**. See the
 [mode guide](https://learn.chatgpt.com/docs/use-chatgpt#compare-work-mode-and-codex-on-desktop)
@@ -47,16 +47,16 @@ for how to switch between Work and Codex.
 No GitHub account, login, or fork is required to download this public repository or
 pull its updates. The student's ChatGPT account is used for the app and AI assistance.
 
-## Scope of TA assistance
+## Scope of AI assistance
 
-The TA can help with course logistics, course materials, assignments, coding, writing,
-literature surveys, and other research tasks. Full AI assistance is permitted,
+The AI Assistant can help with course logistics, course materials, assignments, coding,
+writing, literature surveys, and other research tasks. Full AI assistance is permitted,
 including completing assignments when a student asks. Students remain responsible
 for everything they submit, including correctness, sources, attribution, and compliance with
 assignment requirements. Ethical obligations, including honesty and confidentiality,
 still apply. The instructor determines course requirements and grading.
 
-The TA reads course files when they are relevant to the student's question. It does
+The AI Assistant reads course files when they are relevant to the student's question. It does
 not begin repository maintenance unless explicitly asked. Students have read-only
 access to the instructor's GitHub repository. Their work takes place in local copies
 or separate workspaces and does not alter the official course repository.
@@ -65,7 +65,7 @@ This repository requires no setup script or API key of its own. Students use the
 own accounts for AI assistance. The [official quickstart](https://learn.chatgpt.com/docs/quickstart)
 covers app setup.
 Codex's [project-instruction documentation](https://learn.chatgpt.com/docs/agent-configuration/agents-md)
-explains how it loads the TA instructions.
+explains how it loads the AI Assistant's instructions.
 
 ## Download and update using Git
 
@@ -75,7 +75,7 @@ The command for an initial download is:
 git clone https://github.com/cryptoeconprof/FIN4934-SP27.git
 ```
 
-Students can ask the TA to download updates while preserving their work. The command
+Students can ask the AI Assistant to download updates while preserving their work. The command
 for updating an existing local copy, run from inside its repository folder, is:
 
 ```bash
@@ -83,8 +83,8 @@ git pull --ff-only
 ```
 
 Student work is kept separate from the published course files to avoid conflicts
-with course updates. If an update conflicts with local changes, the TA helps
-preserve the student's work and resolve the conflict.
+with course updates. If an update conflicts with local changes, the AI
+Assistant helps preserve the student's work and resolve the conflict.
 
 ## Private material
 
