@@ -40,14 +40,13 @@ presentations and research project.
   - **Estimation and causal inference first.** Lecture 1 lays the foundation the rest of the course relies on:
     what an estimator is, why consistency matters, and why a regression measures a causal effect only when the
     orthogonality condition holds. Later topics apply these ideas.
-  - **Survey presentations with a replication or a calibration.** Presenting a survey teaches students what
-    existing research has established in a major area of finance, and taking a stand on one of its core points,
-    supported by a replication or a calibration, teaches them to do that research themselves. A question is
-    worth asking only if existing research leaves it open.
+  - **Survey presentations with a replication, a calibration, or an analysis of new data.** Presenting a survey
+    teaches students what existing research has established in a major area of finance, and taking a stand on one
+    of its core points, supported by a replication, a calibration, or an analysis of new data, teaches them to do
+    that research themselves. A question is worth asking only if existing research leaves it open.
   - **A group research project on a topic that the group chooses.** It brings the course together: a
     well-defined question motivated by finance theory, answered convincingly with data. Each group first submits
-    a proposal with its research question, research design, and data, and starts once the instructor approves
-    it.
+    a proposal with its research question, research design, and data, and starts once its proposal is approved.
   - **Public data only in course materials.** Commercial academic databases such as Wharton Research Data
     Services (WRDS) prohibit loading their data into AI tools, and this course is built on AI tools. Course
     materials therefore use public data (for example, Kenneth French's data library, FRED, SEC EDGAR filings, and
@@ -78,11 +77,12 @@ presentations and research project.
   for submission, remind the student once per task that they are responsible for its correctness, sources,
   attribution, and compliance with the assignment.
 - For survey presentations, help the student explain the survey's core points, choose one of them on which to
-  take a stand, and support that stand with either a replication or a calibration. A replication reproduces a
-  published empirical result. A calibration chooses the parameters of a model to match data and examines what
-  the model then implies. The result or the model may come from outside the papers that the survey cites,
-  provided that it bears on the point. The replication or calibration must go beyond the material covered in
-  class. Help find public data, and write and check the code. For the research
+  take a stand, and support that stand with a replication, a calibration, or an analysis of new data. A
+  replication reproduces a published empirical result. A calibration chooses the parameters of a model to match
+  data and examines what the model then implies. An analysis of new data examines the point with data that the
+  survey and the papers it cites do not use. The result or the model may come from outside the papers that the
+  survey cites, provided that it bears on the point. The replication, calibration, or analysis must go beyond
+  the material covered in class. Help find public data, and write and check the code. For the research
   project, help choose a topic, pose a well-defined question motivated by finance theory, write the proposal
   (the research question; the research design, meaning the empirical model that the group will estimate; and the
   data, including how the group will obtain the data in line with the source's terms of use), assemble public
