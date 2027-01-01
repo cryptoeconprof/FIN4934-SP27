@@ -28,3 +28,13 @@ second. FRED can revise a series, so results from a later copy can differ slight
   stored source gives only the total of each year, which `code/interwar.py` spreads evenly over the months. These totals are small.
   The largest, for 1939, is $35 million.
 - For March 1933, the deposits are those of the banks that had not been allowed to reopen by the middle of that year.
+
+## How to get the series from FRED
+
+FRED's terms allow downloads for personal, non-commercial use but do not allow stored copies to be shared. For each
+series in the table above:
+
+1. Open the series' page with its link, select **Max** for the date range, and select **Download**, then **CSV (data)**.
+2. Save the file as `data/fred/` followed by the series' name, for example `data/fred/INDPRO.csv`.
+
+With the seven files in place, the scripts for Figure 2 and Table 2 run as they are.

@@ -1,10 +1,10 @@
 # Lecture 3 code
 
-Run every script from the lecture folder (the folder that contains `Lecture 3.tex`). Figures 1 to 4 and Table 1 need no data.
-Figure 5 uses option prices from Yahoo Finance, which are not stored here because their source allows personal use only. The
-[data guide](../data/README.md) says which prices they are and what file the script reads. The scripts read only from
-`data/` and write only to `output/`. The required Python packages are listed in `requirements.txt` at the top of the
-repository.
+Run every script from the lecture folder (the folder that contains `Lecture 3.tex`). Figures 1 to 4 and Table 1 need no
+data. Figure 5 uses option prices from Yahoo Finance, which are not stored here because their source allows personal use
+only. The [data guide](../data/README.md) says which prices they are, how to get them, and what file the script reads.
+The scripts read only from `data/` and write only to `output/`. The required Python packages are listed in
+`requirements.txt` at the top of the repository.
 
 | Script | Produces | Handout item |
 |---|---|---|

@@ -10,6 +10,7 @@
 
 # Lecture data that is not posted (its source allows personal use only; see the lecture's data guide)
 lectures/*/data/yahoo/
+lectures/*/data/fred/
 
 # Local credentials and editor files
 .env

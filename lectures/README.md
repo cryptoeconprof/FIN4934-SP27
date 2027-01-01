@@ -32,4 +32,4 @@ Python packages are listed in [requirements.txt](../requirements.txt). All data 
 lectures use data that are not stored here: the option prices of Lecture 3, the share prices of Lecture 5, and the monthly
 series from FRED of Lecture 8. The data guides of [Lecture 3](<Lecture 3 - Contingent Claims Pricing/data/README.md>),
 [Lecture 5](<Lecture 5 - Equity Markets/data/README.md>), and [Lecture 8](<Lecture 8 - Banking/data/README.md>) say what the
-data are, where they come from, and which files the scripts read.
+data are, where they come from, how to get them, and which files the scripts read.

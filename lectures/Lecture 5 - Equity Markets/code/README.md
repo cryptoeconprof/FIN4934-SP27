@@ -1,10 +1,11 @@
 # Lecture 5 code
 
-Run every script from the lecture folder (the folder that contains `Lecture 5.tex`), for example
-`python code/figure1_leverage_multiplier.py`. Figure 1 needs no data. Tables 1 and 2 and Figure 2 use the banks' share
-prices, which are not stored here because their source allows personal use only. The [data guide](../data/README.md) says
-which prices they are and what file the script reads. The scripts read only from `data/`, and all but `get_sec_data.py`
-write only to `output/`. The required Python packages are listed in `requirements.txt` at the top of the repository.
+Run every script from the lecture folder (the folder that contains `Lecture 5.tex`), for example `python
+code/figure1_leverage_multiplier.py`. Figure 1 needs no data. Tables 1 and 2 and Figure 2 use the banks' share prices,
+which are not stored here because their source allows personal use only. The [data guide](../data/README.md) says which
+prices they are, how to get them, and what file the script reads. The scripts read only from `data/`, and all but
+`get_sec_data.py` write only to `output/`. The required Python packages are listed in `requirements.txt` at the top of
+the repository.
 
 | Script | Produces | Handout item |
 |---|---|---|

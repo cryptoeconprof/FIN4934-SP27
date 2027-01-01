@@ -1,10 +1,10 @@
 # Lecture 8 code
 
-Run every script from the lecture folder (the folder that contains `Lecture 8.tex`), for example
-`python code/figure1_loan_or_bond.py`. Figure 1 needs no data. Figure 2 and Table 2 use monthly series from FRED, which
-are not stored here. The [data guide](../data/README.md) names the series and the files that the scripts read. The
-scripts read only from `data/` and write only to `output/`. They need only `numpy`, `pandas`, and `matplotlib`, which are
-listed in `requirements.txt` at the top of the repository.
+Run every script from the lecture folder (the folder that contains `Lecture 8.tex`), for example `python
+code/figure1_loan_or_bond.py`. Figure 1 needs no data. Figure 2 and Table 2 use monthly series from FRED, which are not
+stored here. The [data guide](../data/README.md) names the series, explains how to get them, and names the files that
+the scripts read. The scripts read only from `data/` and write only to `output/`. They need only `numpy`, `pandas`, and
+`matplotlib`, which are listed in `requirements.txt` at the top of the repository.
 
 | Script | Produces | Handout item |
 |---|---|---|

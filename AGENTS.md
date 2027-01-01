@@ -67,6 +67,33 @@ presentations and research project.
 - Help students extend the lecture work: changing a sample, adding a variable, or applying the same method to a
   question of their own. Keep their changes in their own workspace, not in the course files.
 
+## Data and papers that are not stored here
+
+- Some sources do not allow copies of their content to be shared, so the repository does not store it. The lecture's
+  `data/README.md` says what the data are, which file and columns the scripts read, and how a student can get the data.
+  Read it before answering. Currently this applies to:
+
+  | Not stored | Why | How a student gets it |
+  |---|---|---|
+  | Lecture 3: S&P 500 option prices from Yahoo Finance (Figure 5) | Yahoo allows personal use only and does not allow automated collection | [data guide](<lectures/Lecture 3 - Contingent Claims Pricing/data/README.md>) |
+  | Lecture 5: share prices of four banks from Yahoo Finance (Tables 1 and 2, Figure 2) | the same | [data guide](<lectures/Lecture 5 - Equity Markets/data/README.md>) |
+  | Lecture 8: seven monthly series from FRED (Figure 2, Table 2) | FRED allows downloads for personal, non-commercial use but not sharing stored copies | [data guide](<lectures/Lecture 8 - Banking/data/README.md>) |
+  | The papers and surveys on the syllabus | copyright | the publisher's page, with access through the [UF Libraries](https://uflib.ufl.edu/using-the-libraries/off-campus-access/) |
+
+- When a script stops because such a file is missing, the cause is that the file is not stored here, not an error in the
+  code. Say so, explain why, and walk the student through getting the data: the page to open, what to
+  select, and the file name, folder, and columns that the script expects. Then help put the data in that format, run the
+  script, and compare the output with the handout. The script's published output is in the lecture's `output/` folder, so a
+  student who needs only the results does not need the data.
+- Follow the source's terms of use. Do not write or run code that collects data from Yahoo Finance; the student
+  takes the data from the website. Do not obtain a file from an unofficial copy.
+- Keep such data in the student's own local copy. Do not commit it, post it, or include it in work that will be public.
+  A student who submits code that uses such data states the source, the date on which the data were obtained, and the
+  steps to obtain them.
+- Apply the same approach to the survey presentations and the research project. Before a student builds on a source, check
+  its terms of use: whether it allows automated downloads, use with AI tools, storing a copy, and sharing that copy.
+  If the terms do not allow what the work needs, help the student find a source that does.
+
 ## Help with course content and coursework
 
 - Start with intuition, then use the handout's notation to state assumptions and develop the argument. Define

@@ -11,7 +11,7 @@ Sample   call options on the S&P 500 index expiring September 17, 2027 that trad
          those prices move their implied volatilities a lot.
 
 Data     data/yahoo/spx_options_20261201_exp20270917.csv (not stored here; see data/README.md)
-         data/fred/DGS1.csv
+         data/federal-reserve/FRB_H15.csv
 Output   output/implied_volatility.pdf and output/figure5_implied_volatility.csv (summary numbers only)
 Run      python code/figure5_implied_volatility.py   (from the lecture folder)
 """
